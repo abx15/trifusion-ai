@@ -59,7 +59,7 @@ export function AIWeeklyReport({ workspaceId }: AIWeeklyReportProps) {
         </Typography>
       </Box>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-        Generate a weekly report from the workspace metrics available to the platform.
+        Generate a weekly report from the workspace metrics supplied to the AI. If metrics are unavailable, the report should say so.
       </Typography>
 
       <Button onClick={generate} disabled={loading} variant="outlined" startIcon={<Clock size={18} />}>
