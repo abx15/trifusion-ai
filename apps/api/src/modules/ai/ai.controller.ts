@@ -69,7 +69,7 @@ export class AiController {
     }
     // Identity and role are always derived from verified server-side guards.
     dto.user_id = userId;
-// Set role from verified workspace context
+    // Set role from verified workspace context
     dto.role = workspace.role;
 
     const result = await this.aiService.generateProjectSummary({
