@@ -169,3 +169,13 @@ service-account.json
 # Python runtime artifacts
 __pycache__/
 *.py[cod]
+
+# Next.js auto-generated
+AGENTS.md
+
+# Scratch / debug files
+scratch-*
+debug-*
+inspect-form.*
+test-firefox*
+test-all-firefox*
