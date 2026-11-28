@@ -67,17 +67,16 @@ export class AiController {
     if (dto.workspace_id !== workspaceId) {
       throw new ForbiddenException('Workspace ID mismatch');
     }
-
-    // Verify user_id matches the authenticated user
-    if (dto.user_id !== userId) {
-      throw new ForbiddenException('User ID mismatch');
-    }
-
+    // Identity and role are always derived from verified server-side guards.
+    dto.user_id = userId;
     // Set role from verified workspace context
     dto.role = workspace.role;
 
     const result = await this.aiService.generateProjectSummary({
       ...dto,
+      user_id: userId,
+      role: workspace.role,
+      project_id: dto.project_id ?? workspaceId,
       tasks: dto.tasks ?? [],
       activity: dto.activity ?? [],
       request_id: this.extractMeta(req).requestId,
@@ -87,12 +86,12 @@ export class AiController {
       actorId: userId,
       action: AuditAction.USER_SIGNUP, // Reuse closest action; ideally AI_SUMMARY_GENERATE
       targetType: 'Project',
-      targetId: dto.project_id,
+      targetId: dto.project_id ?? workspaceId,
       workspaceId,
       requestId: this.extractMeta(req).requestId,
       ip: this.extractMeta(req).ip,
       userAgent: this.extractMeta(req).userAgent,
-      metadata: { capability: 'project_summary', projectId: dto.project_id },
+      metadata: { capability: 'project_summary', projectId: dto.project_id ?? null },
     });
 
     return result;
@@ -121,14 +120,14 @@ export class AiController {
       throw new ForbiddenException('Workspace ID mismatch');
     }
 
-    if (dto.user_id !== userId) {
-      throw new ForbiddenException('User ID mismatch');
-    }
+    dto.user_id = userId;
 
     dto.role = workspace.role;
 
     const result = await this.aiService.generateWeeklyReport({
       ...dto,
+      user_id: userId,
+      role: workspace.role,
       request_id: this.extractMeta(req).requestId,
     });
 
@@ -170,16 +169,14 @@ export class AiController {
       throw new ForbiddenException('Workspace ID mismatch');
     }
 
-    if (dto.user_id !== userId) {
-      throw new ForbiddenException('User ID mismatch');
-    }
+    dto.user_id = userId;
 
     dto.role = workspace.role;
 
     const result = await this.aiService.getTaskSuggestions({
       workspace_id: dto.workspace_id,
-      user_id: dto.user_id,
-      role: dto.role,
+      user_id: userId,
+      role: workspace.role,
       task_id: dto.task_id,
       task: {
         id: dto.task.id,
@@ -230,14 +227,14 @@ export class AiController {
       throw new ForbiddenException('Workspace ID mismatch');
     }
 
-    if (dto.user_id !== userId) {
-      throw new ForbiddenException('User ID mismatch');
-    }
+    dto.user_id = userId;
 
     dto.role = workspace.role;
 
     const result = await this.aiService.askAssistant({
       ...dto,
+      user_id: userId,
+      role: workspace.role,
       retrieved_context: dto.retrieved_context ?? [],
       request_id: this.extractMeta(req).requestId,
     });
@@ -281,9 +278,7 @@ export class AiController {
       throw new ForbiddenException('Workspace ID mismatch');
     }
 
-    if (dto.user_id !== userId) {
-      throw new ForbiddenException('User ID mismatch');
-    }
+    dto.user_id = userId;
 
     dto.role = workspace.role;
 
@@ -291,6 +286,8 @@ export class AiController {
     // The frontend connects to this NestJS endpoint, never directly to Django.
     const streamInfo = await this.aiService.streamAssistant({
       ...dto,
+      user_id: userId,
+      role: workspace.role,
       retrieved_context: dto.retrieved_context ?? [],
       request_id: this.extractMeta(req).requestId,
     });

@@ -14,7 +14,7 @@ class BaseAIRequestSerializer(serializers.Serializer):
 
 
 class ProjectSummaryRequestSerializer(BaseAIRequestSerializer):
-    project_id = serializers.CharField(required=True)
+    project_id = serializers.CharField(required=False, allow_blank=True, default="")
     tasks = serializers.ListField(required=False, child=serializers.DictField(), default=list)
     activity = serializers.ListField(required=False, child=serializers.DictField(), default=list)
 

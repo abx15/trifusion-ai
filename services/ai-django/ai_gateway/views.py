@@ -50,6 +50,23 @@ TEMPERATURE = float(os.environ.get("AI_TEMPERATURE", "0.2"))
 QUOTA_USER_DAILY_REQUESTS = int(os.environ.get("AI_QUOTA_USER_DAILY_REQUESTS", "100"))
 QUOTA_WORKSPACE_DAILY_REQUESTS = int(os.environ.get("AI_QUOTA_WORKSPACE_DAILY_REQUESTS", "500"))
 
+class ProviderGenerationError(RuntimeError):
+    """Raised when an AI provider cannot return usable generated content."""
+
+
+def get_generated_content(provider_output: dict) -> str:
+    """Normalize provider output and fail closed when generation did not succeed."""
+    if provider_output.get("error"):
+        raise ProviderGenerationError("AI provider generation failed.")
+
+    content = provider_output.get("content")
+    if isinstance(content, dict):
+        content = content.get("summary") or json.dumps(content, ensure_ascii=False)
+    if not isinstance(content, str) or not content.strip():
+        raise ProviderGenerationError("AI provider returned an empty response.")
+    return content.strip()
+
+
 
 def track_usage(
     workspace_id: str,
@@ -156,7 +173,7 @@ def project_summary(request):
     if not facts:
         facts = [
             {
-                "record_id": payload.get("project_id", "unknown"),
+                "record_id": payload.get("project_id") or workspace_id,
                 "statement": "No task records were supplied.",
             }
         ]
@@ -165,9 +182,16 @@ def project_summary(request):
         "Summarize the project using only supplied facts. Distinguish facts from suggestions.",
         str({"tasks": payload.get("tasks", []), "activity": payload.get("activity", [])}),
     )
-    provider_output = PROVIDER.generate(
-        prompt=safe_prompt, max_tokens=MAX_TOKENS, temperature=TEMPERATURE
-    )
+    try:
+        provider_output = PROVIDER.generate(
+            prompt=safe_prompt, max_tokens=MAX_TOKENS, temperature=TEMPERATURE
+        )
+        generated_content = get_generated_content(provider_output)
+    except ProviderGenerationError:
+        return Response(
+            {"error": "AI provider failed to generate a response."},
+            status=status.HTTP_502_BAD_GATEWAY,
+        )
 
     # Track usage
     track_usage(
@@ -189,7 +213,7 @@ def project_summary(request):
         "model": provider_output["model"],
         "output": {
             "facts": facts,
-            "summary": "Project summary generated from authorized task and activity context only.",
+            "summary": generated_content,
             "generated_suggestions": [
                 "Review overdue or blocked tasks before the next working session.",
                 "Confirm whether current scope and assumptions remain valid.",
@@ -226,9 +250,16 @@ def weekly_report(request):
         "Write a weekly report using only supplied metrics. If metrics are absent, say so.",
         str({"analytics": analytics, "reporting_period": reporting_period}),
     )
-    provider_output = PROVIDER.generate(
-        prompt=safe_prompt, max_tokens=MAX_TOKENS, temperature=TEMPERATURE
-    )
+    try:
+        provider_output = PROVIDER.generate(
+            prompt=safe_prompt, max_tokens=MAX_TOKENS, temperature=TEMPERATURE
+        )
+        generated_content = get_generated_content(provider_output)
+    except ProviderGenerationError:
+        return Response(
+            {"error": "AI provider failed to generate a response."},
+            status=status.HTTP_502_BAD_GATEWAY,
+        )
 
     # Track usage
     track_usage(
@@ -254,8 +285,7 @@ def weekly_report(request):
                     "reporting_period": reporting_period,
                     "facts": [{"metric": key, "value": value} for key, value in analytics.items()],
                     "summary": (
-                        "Report built from the provided "
-                        "analytics snapshot and reporting period."
+                        generated_content
                     ),
                 },
             }
@@ -290,9 +320,16 @@ def task_suggestions(request):
         "Provide next-step suggestions for the task using only the task and project context.",
         str({"task": task, "project": project}),
     )
-    provider_output = PROVIDER.generate(
-        prompt=safe_prompt, max_tokens=MAX_TOKENS, temperature=TEMPERATURE
-    )
+    try:
+        provider_output = PROVIDER.generate(
+            prompt=safe_prompt, max_tokens=MAX_TOKENS, temperature=TEMPERATURE
+        )
+        generated_content = get_generated_content(provider_output)
+    except ProviderGenerationError:
+        return Response(
+            {"error": "AI provider failed to generate a response."},
+            status=status.HTTP_502_BAD_GATEWAY,
+        )
 
     # Track usage
     track_usage(
@@ -317,10 +354,7 @@ def task_suggestions(request):
                 "output": {
                     "task_id": payload.get("task_id"),
                     "facts": [{"field": key, "value": value} for key, value in task.items()],
-                    "suggestions": [
-                        "Confirm current assignee and dependencies before widening scope.",
-                        "Record the next blocker and expected completion date.",
-                    ],
+                    "suggestions": [generated_content],
                 },
             }
         )
@@ -358,9 +392,16 @@ def workspace_assistant(request):
         "context. Do not invent facts. If missing, say so.",
         f"Question: {payload['question']}\nContext:\n{prompt_text}",
     )
-    provider_output = PROVIDER.generate(
-        prompt=safe_prompt, max_tokens=MAX_TOKENS, temperature=TEMPERATURE
-    )
+    try:
+        provider_output = PROVIDER.generate(
+            prompt=safe_prompt, max_tokens=MAX_TOKENS, temperature=TEMPERATURE
+        )
+        generated_content = get_generated_content(provider_output)
+    except ProviderGenerationError:
+        return Response(
+            {"error": "AI provider failed to generate a response."},
+            status=status.HTTP_502_BAD_GATEWAY,
+        )
 
     # Track usage
     track_usage(
@@ -383,10 +424,7 @@ def workspace_assistant(request):
                 "provider": provider_output["provider"],
                 "model": provider_output["model"],
                 "output": {
-                    "answer": (
-                        "Answer is based strictly on the authorized "
-                        "context supplied by NestJS."
-                    ),
+                    "answer": generated_content,
                     "references": context_items[:5],
                     "question": payload["question"],
                 },

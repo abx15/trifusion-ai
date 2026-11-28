@@ -30,7 +30,6 @@ export function AIProjectSummary({ workspaceId }: AIProjectSummaryProps) {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           workspace_id: workspaceId,
-          user_id: '', // filled by backend
           tasks: [],
           activity: [],
         }),
@@ -39,7 +38,7 @@ export function AIProjectSummary({ workspaceId }: AIProjectSummaryProps) {
       const data = await res.json();
       setResult(data);
     } catch (err: any) {
-      setError(err.message || 'Failed to generate project summary');
+      setError(err.message || 'Failed to generate workspace summary');
     } finally {
       setLoading(false);
     }
@@ -52,11 +51,11 @@ export function AIProjectSummary({ workspaceId }: AIProjectSummaryProps) {
           <BarChart size={24} />
         </Box>
         <Typography variant="h6" sx={{ fontWeight: 700 }}>
-          Project Summary
+          Workspace Summary
         </Typography>
       </Box>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-        Generate a summary of your project from authorized task and activity data.
+        Generate a workspace-level summary from the task and activity context supplied by the platform.
       </Typography>
 
       <Button onClick={generate} disabled={loading} variant="outlined" startIcon={<Activity size={18} />}>
