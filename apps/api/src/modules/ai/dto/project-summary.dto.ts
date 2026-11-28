@@ -18,13 +18,16 @@ export class ProjectSummaryDto {
   workspace_id!: string;
 
   @IsUUID()
-  user_id!: string;
+  @IsOptional()
+  user_id?: string;
 
   @IsString()
-  role!: string;
+  @IsOptional()
+  role?: string;
 
   @IsUUID()
-  project_id!: string;
+  @IsOptional()
+  project_id?: string;
 
   @IsArray()
   @IsOptional()
