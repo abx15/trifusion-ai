@@ -74,6 +74,8 @@ export class AiController {
 
     const result = await this.aiService.generateProjectSummary({
       ...dto,
+      user_id: userId,
+      role: workspace.role,
       project_id: dto.project_id ?? workspaceId,
       tasks: dto.tasks ?? [],
       activity: dto.activity ?? [],
@@ -124,6 +126,8 @@ export class AiController {
 
     const result = await this.aiService.generateWeeklyReport({
       ...dto,
+      user_id: userId,
+      role: workspace.role,
       request_id: this.extractMeta(req).requestId,
     });
 
@@ -171,8 +175,8 @@ export class AiController {
 
     const result = await this.aiService.getTaskSuggestions({
       workspace_id: dto.workspace_id,
-      user_id: dto.user_id,
-      role: dto.role,
+      user_id: userId,
+      role: workspace.role,
       task_id: dto.task_id,
       task: {
         id: dto.task.id,
@@ -229,6 +233,8 @@ export class AiController {
 
     const result = await this.aiService.askAssistant({
       ...dto,
+      user_id: userId,
+      role: workspace.role,
       retrieved_context: dto.retrieved_context ?? [],
       request_id: this.extractMeta(req).requestId,
     });
@@ -280,6 +286,8 @@ export class AiController {
     // The frontend connects to this NestJS endpoint, never directly to Django.
     const streamInfo = await this.aiService.streamAssistant({
       ...dto,
+      user_id: userId,
+      role: workspace.role,
       retrieved_context: dto.retrieved_context ?? [],
       request_id: this.extractMeta(req).requestId,
     });
