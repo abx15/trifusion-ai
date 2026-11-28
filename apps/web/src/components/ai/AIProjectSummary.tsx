@@ -38,7 +38,7 @@ export function AIProjectSummary({ workspaceId }: AIProjectSummaryProps) {
       const data = await res.json();
       setResult(data);
     } catch (err: any) {
-      setError(err.message || 'Failed to generate project summary');
+      setError(err.message || 'Failed to generate workspace summary');
     } finally {
       setLoading(false);
     }
@@ -51,7 +51,7 @@ export function AIProjectSummary({ workspaceId }: AIProjectSummaryProps) {
           <BarChart size={24} />
         </Box>
         <Typography variant="h6" sx={{ fontWeight: 700 }}>
-          Project Summary
+          Workspace Summary
         </Typography>
       </Box>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
