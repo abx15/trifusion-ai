@@ -40,10 +40,12 @@ export class WeeklyReportDto {
   workspace_id!: string;
 
   @IsUUID()
-  user_id!: string;
+  @IsOptional()
+  user_id?: string;
 
   @IsString()
-  role!: string;
+  @IsOptional()
+  role?: string;
 
   @IsObject()
   analytics!: WeeklyReportAnalyticsDto;
