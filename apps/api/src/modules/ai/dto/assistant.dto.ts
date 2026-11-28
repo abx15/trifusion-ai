@@ -24,10 +24,12 @@ export class AssistantDto {
   workspace_id!: string;
 
   @IsUUID()
-  user_id!: string;
+  @IsOptional()
+  user_id?: string;
 
   @IsString()
-  role!: string;
+  @IsOptional()
+  role?: string;
 
   @IsString()
   question!: string;
