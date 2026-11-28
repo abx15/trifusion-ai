@@ -34,7 +34,6 @@ export function AIWeeklyReport({ workspaceId }: AIWeeklyReportProps) {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           workspace_id: workspaceId,
-          user_id: '',
           analytics: {},
           reporting_period: { start: start.toISOString(), end: end.toISOString() },
         }),
@@ -60,7 +59,7 @@ export function AIWeeklyReport({ workspaceId }: AIWeeklyReportProps) {
         </Typography>
       </Box>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-        Generate a weekly report from real analytics data.
+        Generate a weekly report from the workspace metrics available to the platform.
       </Typography>
 
       <Button onClick={generate} disabled={loading} variant="outlined" startIcon={<Clock size={18} />}>
