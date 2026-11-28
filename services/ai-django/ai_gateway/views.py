@@ -496,7 +496,8 @@ def workspace_assistant_stream(request):
                     break
         except Exception:
             yield (
-                f"data: {json.dumps({'type': 'error', 'error': 'The assistant stream failed.'})}\n\n"
+            event = {"type": "error", "error": "The assistant stream failed."}
+            yield f"data: {json.dumps(event)}\n\n"
             )
 
     response = StreamingHttpResponse(event_stream(), content_type="text/event-stream")
