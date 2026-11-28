@@ -301,7 +301,7 @@ describe('Phase 3 Integration - Projects and Tasks', () => {
       await request(app.getHttpServer())
         .post(`/api/v1/workspaces/${workspaceId}/tasks`)
         .set('Authorization', `Bearer ${memberToken}`)
-        .send({ projectId: projectRes.body.id, title: `Task ${i}` })
+        .send({ projectId: projectRes.body.id, assigneeId: memberUserId, title: `Task ${i}` })
         .expect(201);
     }
 
