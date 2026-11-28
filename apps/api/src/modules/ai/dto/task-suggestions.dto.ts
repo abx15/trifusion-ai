@@ -31,10 +31,12 @@ export class TaskSuggestionsDto {
   workspace_id!: string;
 
   @IsUUID()
-  user_id!: string;
+  @IsOptional()
+  user_id?: string;
 
   @IsString()
-  role!: string;
+  @IsOptional()
+  role?: string;
 
   @IsUUID()
   task_id!: string;
