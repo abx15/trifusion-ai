@@ -67,17 +67,14 @@ export class AiController {
     if (dto.workspace_id !== workspaceId) {
       throw new ForbiddenException('Workspace ID mismatch');
     }
-
-    // Verify user_id matches the authenticated user
-    if (dto.user_id !== userId) {
-      throw new ForbiddenException('User ID mismatch');
-    }
-
-    // Set role from verified workspace context
+    // Identity and role are always derived from verified server-side guards.
+    dto.user_id = userId;
+// Set role from verified workspace context
     dto.role = workspace.role;
 
     const result = await this.aiService.generateProjectSummary({
       ...dto,
+      project_id: dto.project_id ?? workspaceId,
       tasks: dto.tasks ?? [],
       activity: dto.activity ?? [],
       request_id: this.extractMeta(req).requestId,
@@ -87,12 +84,12 @@ export class AiController {
       actorId: userId,
       action: AuditAction.USER_SIGNUP, // Reuse closest action; ideally AI_SUMMARY_GENERATE
       targetType: 'Project',
-      targetId: dto.project_id,
+      targetId: dto.project_id ?? workspaceId,
       workspaceId,
       requestId: this.extractMeta(req).requestId,
       ip: this.extractMeta(req).ip,
       userAgent: this.extractMeta(req).userAgent,
-      metadata: { capability: 'project_summary', projectId: dto.project_id },
+      metadata: { capability: 'project_summary', projectId: dto.project_id ?? null },
     });
 
     return result;
@@ -121,9 +118,7 @@ export class AiController {
       throw new ForbiddenException('Workspace ID mismatch');
     }
 
-    if (dto.user_id !== userId) {
-      throw new ForbiddenException('User ID mismatch');
-    }
+    dto.user_id = userId;
 
     dto.role = workspace.role;
 
@@ -170,9 +165,7 @@ export class AiController {
       throw new ForbiddenException('Workspace ID mismatch');
     }
 
-    if (dto.user_id !== userId) {
-      throw new ForbiddenException('User ID mismatch');
-    }
+    dto.user_id = userId;
 
     dto.role = workspace.role;
 
@@ -230,9 +223,7 @@ export class AiController {
       throw new ForbiddenException('Workspace ID mismatch');
     }
 
-    if (dto.user_id !== userId) {
-      throw new ForbiddenException('User ID mismatch');
-    }
+    dto.user_id = userId;
 
     dto.role = workspace.role;
 
@@ -281,9 +272,7 @@ export class AiController {
       throw new ForbiddenException('Workspace ID mismatch');
     }
 
-    if (dto.user_id !== userId) {
-      throw new ForbiddenException('User ID mismatch');
-    }
+    dto.user_id = userId;
 
     dto.role = workspace.role;
 
