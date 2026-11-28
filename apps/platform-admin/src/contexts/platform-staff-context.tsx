@@ -33,17 +33,25 @@ async function loadStaff(): Promise<{ staff: PlatformStaff | null; statusCode: n
   if (!response.ok) return { staff: null, statusCode: response.status };
 
   const value: unknown = await response.json();
+  const staffId =
+    value && typeof value === 'object'
+      ? ('userId' in value && typeof (value as { userId: unknown }).userId === 'string'
+        ? (value as { userId: string }).userId
+        : 'id' in value && typeof (value as { id: unknown }).id === 'string'
+          ? (value as { id: string }).id
+          : null)
+      : null;
+
   if (
     !value ||
     typeof value !== 'object' ||
-    !('id' in value) ||
+    !staffId ||
     !('role' in value) ||
-    typeof value.id !== 'string' ||
-    !['SUPERADMIN', 'PLATFORM_ADMIN', 'ANALYST', 'SUPPORT_AGENT'].includes(String(value.role))
+    !['SUPERADMIN', 'PLATFORM_ADMIN', 'ANALYST', 'SUPPORT_AGENT'].includes(String((value as { role: unknown }).role))
   ) {
     throw new Error('Platform staff API returned an invalid identity');
   }
-  return { staff: { id: value.id, role: value.role as PlatformRole }, statusCode: null };
+  return { staff: { id: staffId, role: (value as { role: PlatformRole }).role }, statusCode: null };
 }
 
 export function PlatformStaffProvider({ children }: { children: React.ReactNode }) {

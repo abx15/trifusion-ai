@@ -183,7 +183,7 @@ export class SupportController {
 // Platform-level support routes (cross-workspace, staff only)
 @ApiTags('Platform Support')
 @ApiBearerAuth()
-@Controller({ path: 'platform/v1/support', version: '1' })
+@Controller('platform/v1/support')
 export class PlatformSupportController {
   constructor(private readonly supportService: SupportService) {}
 

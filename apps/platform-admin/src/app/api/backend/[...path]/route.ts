@@ -88,6 +88,7 @@ async function handle(request: NextRequest, { params }: RouteContext) {
     return NextResponse.json({ statusCode: 403, message: 'Cross-origin request rejected' }, { status: 403 });
   }
   const target = apiUrl(path);
+  target.search = request.nextUrl.search;
   let body = request.method === 'GET' ? undefined : await request.text();
   if (pathName === 'auth/refresh' && !body?.trim()) {
     const refreshToken = request.cookies.get(REFRESH_COOKIE)?.value;

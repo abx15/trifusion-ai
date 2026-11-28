@@ -1,0 +1,30 @@
+'use client';
+
+import React, { useState } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { TrifusionProvider } from '@trifusion/ui';
+import { PlatformShell } from './platform-shell';
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            staleTime: 60 * 1000,
+            retry: 1,
+            refetchOnWindowFocus: false,
+          },
+        },
+      }),
+  );
+
+  return (
+    <TrifusionProvider>
+      <QueryClientProvider client={queryClient}>
+        <PlatformShell>{children}</PlatformShell>
+      </QueryClientProvider>
+    </TrifusionProvider>
+  );
+}
+

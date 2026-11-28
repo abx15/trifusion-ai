@@ -84,7 +84,7 @@ function ShellContents({ children }: { children: React.ReactNode }) {
           </nav>
         )}
         <main className="min-w-0 p-4 sm:p-6 lg:p-8">
-        {isLoading ? (
+        {isLoading || (!staff && statusCode === null && !errorMessage) ? (
           <div className="mx-auto mt-20 max-w-xl rounded-lg border bg-white p-8 text-center" role="status">Verifying platform staff access…</div>
         ) : !staff ? (
           <section className="mx-auto mt-20 max-w-xl rounded-lg border bg-white p-8 text-center" role="alert">
