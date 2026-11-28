@@ -118,7 +118,7 @@ export function AIAssistant({ workspaceId }: AIAssistantProps) {
       setError(err.message || 'Failed to send message');
       setStreaming(false);
     } finally {
-      if (!streaming) setStreaming(false);
+      setStreaming(false);
     }
   }, [input, streaming, workspaceId]);
 
