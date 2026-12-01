@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
   Activity, ArrowRight, ArrowUpRight, BarChart3, BrainCircuit, Briefcase,
-  Check, Code2, Compass, Headphones, LockKeyhole, Megaphone, Network,
+  Check, Code2, Compass, Headphones, Megaphone, Network,
   Search, ShieldCheck, Sparkles, Users, Workflow
 } from 'lucide-react';
 
