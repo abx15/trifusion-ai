@@ -147,7 +147,7 @@ export function PlatformDashboardShell({
         sx={{ borderRight: '1px solid', borderColor: 'divider' }}
       >
         <Toolbar sx={{ pr: 2, pb: 2 }}>
-          <Link href={getPlatformDashboardPath(role)} style={{ textDecoration: 'none' }}>
+          <Link href={getPlatformDashboardPath(staff.role)} style={{ textDecoration: 'none' }}>
             <Typography variant="h6" sx={{ fontWeight: 700, letterSpacing: -0.5 }}>
               TriFusion <span className="text-primary">Platform</span>
             </Typography>
@@ -204,7 +204,7 @@ export function PlatformDashboardShell({
         <Box sx={{ position: 'sticky', top: 0, zIndex: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 3, py: 2, borderBottom: '1px solid', borderColor: 'divider', bgcolor: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(16px)' }}>
           <IconButton aria-label="Open navigation" onClick={() => setMobileMenuOpen(true)} sx={{ display: { xs: 'inline-flex', lg: 'none' }, mr: 1 }}>☰</IconButton>
           <Box sx={{ display: 'flex', flex: 1, minWidth: 0, ml: 1, mr: 2, alignItems: 'center', gap: 2 }}>
-            <Link href={getPlatformDashboardPath(role)} style={{ textDecoration: 'none' }}>
+            <Link href={getPlatformDashboardPath(staff.role)} style={{ textDecoration: 'none' }}>
               <Typography variant="h6" sx={{ fontWeight: 700, letterSpacing: -0.25, mb: 0.5, display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 Platform Administration
               </Typography>

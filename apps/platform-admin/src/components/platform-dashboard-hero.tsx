@@ -1,7 +1,7 @@
 import { Box, Chip, Paper, Stack, Typography } from '@mui/material';
 import { Activity, BarChart3, Headset, ShieldCheck } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import type { PlatformRole } from './platform-access';
+import type { PlatformRole } from '../lib/platform-access';
 
 const COPY: Record<PlatformRole, { title: string; description: string; scope: string; Icon: LucideIcon; accent: string }> = {
   SUPERADMIN: { title: 'Platform control center', description: 'Govern platform access, tenant operations, security posture and the health of the entire TriFusion environment.', scope: 'Global platform authority', Icon: ShieldCheck, accent: '#003F5C' },
