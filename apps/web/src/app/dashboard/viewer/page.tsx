@@ -14,6 +14,7 @@ import {
   Alert,
 } from '@trifusion/ui';
 import { DashboardShell } from '../../../components/dashboard-shell';
+import { WorkspaceDashboardHero } from '../../../components/workspace-dashboard-hero';
 import { DashboardLoadingSkeleton } from '../../../components/dashboard-loading-skeleton';
 import { useAuth } from '../../../contexts/auth-context';
 import { useWorkspace } from '../../../contexts/workspace-context';
@@ -104,6 +105,7 @@ export default function ViewerDashboardPage() {
         { label: 'Overview' },
       ]}
     >
+      <WorkspaceDashboardHero role="VIEWER" workspaceName={workspace.name} />
       <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 3, mb: 4 }}>
         <KPICard title="Active Projects" value={stats.activeProjects} icon={<FolderKanban style={{ fontSize: 20, color: '#003F5C' }} />} />
         <KPICard title="Tasks (30d)" value={stats.taskCount} icon={<CheckSquare style={{ fontSize: 20, color: '#58508D' }} />} />

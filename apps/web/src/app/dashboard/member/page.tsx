@@ -15,6 +15,7 @@ import {
   Alert,
 } from '@trifusion/ui';
 import { DashboardShell } from '../../../components/dashboard-shell';
+import { WorkspaceDashboardHero } from '../../../components/workspace-dashboard-hero';
 import { DashboardLoadingSkeleton } from '../../../components/dashboard-loading-skeleton';
 import { useAuth } from '../../../contexts/auth-context';
 import { useWorkspace } from '../../../contexts/workspace-context';
@@ -129,6 +130,7 @@ export default function MemberDashboardPage() {
         { label: 'My Dashboard' },
       ]}
     >
+      <WorkspaceDashboardHero role="MEMBER" workspaceName={workspace.name} />
       <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 3, mb: 4 }}>
         <KPICard title="My Tasks (latest 50)" value={stats.assignedTasks} trend={{ value: `${stats.pendingTasks} pending`, positive: stats.pendingTasks === 0 }} icon={<CheckSquare style={{ fontSize: 20, color: '#003F5C' }} />} />
         <KPICard title="Completed" value={stats.completedTasks} trend={{ value: `${Math.round((stats.completedTasks / Math.max(stats.assignedTasks, 1)) * 100)}% completion`, positive: true }} icon={<CheckSquare style={{ fontSize: 20, color: '#10B981' }} />} />
