@@ -1,5 +1,5 @@
 import { Box, Chip, Paper, Stack, Typography } from '@mui/material';
-import { Activity, BarChart3, Headset, ShieldCheck } from 'lucide-react';
+import { Activity, BarChart3, Headphones, ShieldCheck } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { PlatformRole } from '../lib/platform-access';
 
@@ -7,7 +7,7 @@ const COPY: Record<PlatformRole, { title: string; description: string; scope: st
   SUPERADMIN: { title: 'Platform control center', description: 'Govern platform access, tenant operations, security posture and the health of the entire TriFusion environment.', scope: 'Global platform authority', Icon: ShieldCheck, accent: '#003F5C' },
   PLATFORM_ADMIN: { title: 'Operations command', description: 'Keep customer workspaces, account lifecycle and platform operations running smoothly from one place.', scope: 'Platform operations', Icon: Activity, accent: '#58508D' },
   ANALYST: { title: 'Platform insights studio', description: 'Understand adoption, usage patterns, service performance and operational signals from verified platform data.', scope: 'Aggregated analytics', Icon: BarChart3, accent: '#25213F' },
-  SUPPORT_AGENT: { title: 'Support command center', description: 'Triage customer requests, work your assigned queue and manage consent-based support sessions.', scope: 'Bounded support access', Icon: Headset, accent: '#8A508F' },
+  SUPPORT_AGENT: { title: 'Support command center', description: 'Triage customer requests, work your assigned queue and manage consent-based support sessions.', scope: 'Bounded support access', Icon: Headphones, accent: '#8A508F' },
 };
 
 export function PlatformDashboardHero({ role }: { role: PlatformRole }) {
