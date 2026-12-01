@@ -7,7 +7,7 @@ import { KPICard, EmptyState, Table, Alert } from '@trifusion/ui';
 import { PlatformDashboardShell } from '../../components/platform-dashboard-shell';
 import { PlatformLoadingSkeleton } from '../../components/platform-loading-skeleton';
 import { usePlatformStaff } from '../../contexts/platform-staff-context';
-import { Ticket, Clipboard, User, AlertTriangle, Mail, Shield } from 'lucide-react';
+import { Ticket, Clipboard, AlertTriangle, Mail } from 'lucide-react';
 
 async function fetchJson(path: string, init?: RequestInit) {
   const res = await fetch(`/api/backend${path}`, {
@@ -162,75 +162,13 @@ export default function SupportDashboardPage() {
     <PlatformDashboardShell
       role="SUPPORT_AGENT"
       navItems={[
-        {
-          id: 'overview',
-          label: 'Support Overview',
-          icon: 'LayoutDashboard',
-          href: '/platform-admin/support',
-        },
-        {
-          id: 'ticket-queue',
-          label: 'Ticket Queue',
-          icon: 'Ticket',
-          href: '/platform-admin/support/ticket-queue',
-        },
-        {
-          id: 'my-tickets',
-          label: 'My Assigned Tickets',
-          icon: 'Clipboard',
-          href: '/platform-admin/support/my-tickets',
-        },
-        {
-          id: 'ticket-details',
-          label: 'Ticket Details',
-          icon: 'FileText',
-          href: '/platform-admin/support/ticket-details',
-        },
-        {
-          id: 'customer-requests',
-          label: 'Customer Requests',
-          icon: 'Mail',
-          href: '/platform-admin/support/customer-requests',
-        },
-        {
-          id: 'consent-management',
-          label: 'Consent Management',
-          icon: 'Shield',
-          href: '/platform-admin/support/consent-management',
-        },
-        {
-          id: 'active-sessions',
-          label: 'Active Support Sessions',
-          icon: 'User',
-          href: '/platform-admin/support/active-sessions',
-        },
-        {
-          id: 'session-history',
-          label: 'Session History',
-          icon: 'History',
-          href: '/platform-admin/support/session-history',
-        },
-        {
-          id: 'sla-monitoring',
-          label: 'SLA Monitoring',
-          icon: 'Clock',
-          href: '/platform-admin/support/sla-monitoring',
-        },
-        {
-          id: 'escalations',
-          label: 'Escalations',
-          icon: 'AlertTriangle',
-          href: '/platform-admin/support/escalations',
-        },
-        {
-          id: 'resolution-reports',
-          label: 'Resolution Reports',
-          icon: 'BarChart',
-          href: '/platform-admin/support/resolution-reports',
-        },
+        { id: 'overview', label: 'Support Queue', icon: 'LayoutDashboard', href: '/support' },
+        { id: 'users', label: 'Customer Accounts', icon: 'Users', href: '/users' },
+        { id: 'workspaces', label: 'Workspace Directory', icon: 'Building', href: '/workspaces' },
+        { id: 'audit', label: 'Audit Trail', icon: 'Activity', href: '/audit' },
       ]}
       breadcrumbs={[
-        { label: 'Support Command Center', href: '/platform-admin/support' },
+        { label: 'Support Command Center', href: '/support' },
         { label: 'Overview' },
       ]}
     >

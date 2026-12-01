@@ -104,7 +104,7 @@ export default function MemberDashboardPage() {
         recentActivity: activity.data,
       };
     },
-    enabled: Boolean(workspace && Boolean(user?.id)),
+    enabled: Boolean(workspace && workspace.role === 'MEMBER' && user?.id),
   });
 
   const loading = statsQuery.isPending;
