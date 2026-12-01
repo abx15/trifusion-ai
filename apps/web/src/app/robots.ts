@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       { userAgent: '*', allow: '/', disallow: ['/dashboard/', '/api/', '/login', '/register', '/reset-password', '/forgot-password'] },
     ],
-    sitemap: \`\${baseUrl.replace(/\\/$/, '')}/sitemap.xml\`,
+    sitemap: `${baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl}/sitemap.xml`,
     host: baseUrl,
   };
 }
