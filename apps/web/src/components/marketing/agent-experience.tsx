@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import {
   ArrowRight, ArrowUpRight, Activity, Bot, BrainCircuit, BriefcaseBusiness,
   ChartNoAxesCombined, Check, ChevronRight, CircleDot, Code2, Compass,
@@ -25,7 +26,7 @@ const events = [
   { time: '09:42:27', name: 'Human review', action: 'Approval required before any external action', state: 'Review gate', tone: 'amber' },
 ];
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
+function Eyebrow({ children }: { children: ReactNode }) {
   return <span className="agent-eyebrow"><i />{children}</span>;
 }
 
