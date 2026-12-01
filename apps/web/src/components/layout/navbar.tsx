@@ -15,6 +15,8 @@ import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 
 const publicLinks = [
+  { label: 'Agents', href: '/agents' },
+  { label: 'Monitoring', href: '/agent-monitoring' },
   { label: 'Platform', href: '/platform' },
   { label: 'Features', href: '/features' },
   { label: 'Solutions', href: '/solutions' },
