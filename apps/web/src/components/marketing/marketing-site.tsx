@@ -54,7 +54,7 @@ function ProductPreview() {
 }
 
 export function MarketingHome() {
-  return <main className="marketing-site">
+  return <div className="marketing-site">
     <section className="hero-section"><div className="hero-noise"/><div className="hero-grid"/>
       <div className="marketing-container hero-layout"><div className="hero-copy">
         <div className="hero-kicker"><span className="kicker-spark">✳</span> THE INTELLIGENT WORKSPACE</div>
@@ -72,7 +72,7 @@ export function MarketingHome() {
     <section className="section-pad workflow-section"><div className="marketing-container"><SectionHeading eyebrow="FROM CHAOS TO CLARITY" title="A calmer way to get important work done." text="A connected rhythm makes it easier to see what matters, bring people together and keep momentum visible."/><div className="workflow-steps"><div><span>01</span><Workflow size={22}/><h3>Bring it together</h3><p>Connect your projects, clients, people and workspace context.</p></div><div><span>02</span><Network size={22}/><h3>Make sense of it</h3><p>Use clear ownership, shared visibility and AI-assisted insights.</p></div><div><span>03</span><Zap size={22}/><h3>Move it forward</h3><p>Turn priorities into action and keep delivery on track.</p></div></div></div></section>
     <section className="section-pad security-band"><div className="marketing-container security-band-inner"><div><span className="eyebrow"><span className="eyebrow-dot"/> TRUST IS A FOUNDATION</span><h2>Built to keep every workspace in its lane.</h2><p>Thoughtful access boundaries, role-aware permissions and activity visibility help teams work with confidence.</p><Link href="/security" className="text-link">Explore security and governance <ArrowUpRight size={16}/></Link></div><div className="security-orbit"><div className="security-shield"><ShieldCheck size={45}/></div><span className="security-chip chip-a"><LockKeyhole size={15}/> Access control</span><span className="security-chip chip-b"><Database size={15}/> Tenant isolation</span><span className="security-chip chip-c"><Check size={15}/> Audit visibility</span></div></div></section>
     <section className="cta-section"><div className="marketing-container cta-inner"><span className="eyebrow eyebrow-light"><span className="eyebrow-dot"/> YOUR NEXT CHAPTER STARTS HERE</span><h2>Give good work a better place to happen.</h2><p>Bring your operation into focus with a workspace designed for people and powered by intelligence.</p><div className="hero-actions"><Link href="/register" className="button-light">Get started with TriFusion AI <ArrowUpRight size={17}/></Link><Link href="/solutions" className="button-outline-light">Find your solution <ArrowRight size={16}/></Link></div></div></section>
-  </main>;
+  </div>;
 }
 
 export type MarketingPageData = {
@@ -83,12 +83,13 @@ export type MarketingPageData = {
 };
 
 export function MarketingDetailPage({ data }: { data: MarketingPageData }) {
+  const sectionIds = data.eyebrow.startsWith('CAPABILITIES') ? ['ai', 'projects', 'collaboration', 'analytics'] : [];
   return <main className="marketing-site detail-page">
     <section className="detail-hero"><div className="detail-image" style={{ backgroundImage: \`linear-gradient(90deg, #111827 0%, rgba(17,24,39,.82) 48%, rgba(17,24,39,.34) 100%), url(\${data.image})\` }}/><div className="marketing-container detail-hero-content"><span className="eyebrow eyebrow-light"><span className="eyebrow-dot"/>{data.eyebrow}</span><h1>{data.title} <span>{data.accent}</span></h1><p>{data.intro}</p><div className="hero-actions"><Link href="/register" className="button-light">Get started <ArrowUpRight size={17}/></Link><Link href="/contact" className="button-outline-light">Talk to our team <ArrowRight size={16}/></Link></div><div className="detail-hero-note"><span className="live-indicator">EXPLORE</span> A closer look at the TriFusion AI ecosystem</div></div></section>
     <section className="section-pad"><div className="marketing-container"><div className="detail-card-grid">{data.cards.map((card, i) => <article className="detail-card" key={card.title}><span className="detail-card-icon"><card.icon size={22}/></span><small>CAPABILITY 0{i + 1}</small><h3>{card.title}</h3><p>{card.text}</p>{card.href && <Link href={card.href} className="text-link">Learn more <ArrowUpRight size={15}/></Link>}</article>)}</div></div></section>
     {data.sections.map((section, index) => <section className={\`section-pad detail-section \${index % 2 ? 'detail-section-muted' : ''}\`} key={section.title}><div className="marketing-container detail-content-row"><div><span className="eyebrow"><span className="eyebrow-dot"/>{section.eyebrow}</span><h2>{section.title}</h2><p>{section.text}</p></div><ul className="detail-check-list">{section.bullets.map((bullet) => <li key={bullet}><span><Check size={16}/></span>{bullet}</li>)}</ul></div></section>)}
     <section className="cta-section"><div className="marketing-container cta-inner"><span className="eyebrow eyebrow-light"><span className="eyebrow-dot"/> LET'S MOVE FORWARD</span><h2>{data.ctaTitle}</h2><p>{data.ctaText}</p><div className="hero-actions"><Link href="/register" className="button-light">Create your workspace <ArrowUpRight size={17}/></Link><Link href="/solutions" className="button-outline-light">Explore solutions <ArrowRight size={16}/></Link></div></div></section>
-  </main>;
+  </div>;
 }
 
 export const pageData: Record<string, MarketingPageData> = {
