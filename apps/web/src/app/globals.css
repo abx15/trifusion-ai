@@ -282,3 +282,6 @@ main, section, article, [role="main"] { min-width: 0; }
 @media(prefers-reduced-motion:reduce){.agent-marketing *{animation:none!important;transition:none!important}}
 
 .agent-gif{width:68px;height:68px;object-fit:cover;border-radius:15px;mix-blend-mode:screen;filter:saturate(1.15) contrast(1.05)}
+
+.agent-autonomy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.agent-autonomy-grid article{padding:25px;border:1px solid #e5e6ef;border-radius:16px;background:linear-gradient(145deg,#fff,#fafaff)}.agent-autonomy-grid article>span{font-size:8px;letter-spacing:.17em;font-weight:900;color:#907dbd}.agent-autonomy-grid h3{font-size:19px;margin:15px 0 8px}.agent-autonomy-grid p{font-size:11px;line-height:1.85;color:#73798c;min-height:62px}.agent-autonomy-grid small{font-size:9px;color:#26927e;font-weight:750;line-height:1.6}
+@media(max-width:650px){.agent-autonomy-grid{grid-template-columns:1fr}}
