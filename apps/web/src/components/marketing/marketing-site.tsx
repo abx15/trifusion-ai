@@ -131,19 +131,19 @@ export const pageData: Record<string, MarketingPageData> = {
     ], ctaTitle: 'Build with confidence.', ctaText: 'Explore a workspace designed with boundaries and responsibility in mind.'
   },
   technology: {
-    eyebrow: 'TECHNOLOGY / ENGINEERING', title: 'Modern foundations.', accent: 'Built to connect.', intro: 'A modern web experience, a structured application API and an AI service layer come together to support a connected business workspace.',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=85',
+    eyebrow: 'AGENT INTELLIGENCE / HOW IT WORKS', title: 'Specialists that work', accent: 'as one.', intro: 'A clear look at how TriFusion AI can understand a goal, coordinate specialist agents, keep people in control and turn scattered activity into useful outcomes.',
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=2000&q=85',
     cards: [
-      { icon: Code2, title: 'Next.js application', text: 'A modern React and Next.js experience for public pages and authenticated workspaces.' },
-      { icon: Network, title: 'NestJS API', text: 'A structured backend foundation for application services and API contracts.' },
-      { icon: Database, title: 'PostgreSQL data layer', text: 'Relational data persistence with Prisma and a tenant-aware domain model.' },
-      { icon: BrainCircuit, title: 'AI service layer', text: 'A dedicated service boundary for AI providers, orchestration and intelligent features.' },
+      { icon: BrainCircuit, title: 'Understand the goal', text: 'Interpret a request, identify the outcome and gather the context needed to start well.' },
+      { icon: Network, title: 'Coordinate specialists', text: 'Break complex work into focused tasks and route each task to the right specialist agent.' },
+      { icon: Workflow, title: 'Keep work moving', text: 'Track handoffs, progress, blockers and the next best step across a connected workflow.' },
+      { icon: ShieldCheck, title: 'Keep people in control', text: 'Make approvals, permissions and review points visible before consequential actions.' },
     ],
     sections: [
-      { eyebrow: 'APPLICATION / EXPERIENCE', title: 'A clear experience from browser to workspace.', text: 'The web application uses Next.js and React to deliver public marketing experiences alongside authenticated product workflows.', bullets: ['Next.js App Router architecture', 'Reusable UI and component foundations', 'Responsive application surfaces', 'SEO-aware public routes'] },
-      { eyebrow: 'SERVICES / API', title: 'Structured services for connected workflows.', text: 'The NestJS API provides a modular application backend with REST and GraphQL capabilities, validation and domain-oriented modules.', bullets: ['Modular NestJS application', 'REST and GraphQL service surfaces', 'Typed request and response contracts', 'Centralized authentication and authorization'] },
-      { eyebrow: 'DATA / AI', title: 'A foundation for useful intelligence.', text: 'PostgreSQL and Prisma provide the core relational data foundation while dedicated AI services keep model integrations behind a service boundary.', bullets: ['PostgreSQL with Prisma ORM', 'Tenant-aware domain model', 'Dedicated Django AI service integration', 'Background processing and operational jobs'] },
-    ], ctaTitle: 'Explore the technology behind the experience.', ctaText: 'See how a connected architecture supports the work your team does.'
+      { eyebrow: '01 / UNDERSTAND', title: 'Start with the outcome, not a maze of prompts.', text: 'Describe the result you need. The workspace can keep relevant project, client and team context close to the request so the next step is easier to understand.', bullets: ['Plain-language task requests', 'Relevant workspace context', 'Clear goals and expected outcomes', 'A visible plan before work begins'] },
+      { eyebrow: '02 / ORCHESTRATE', title: 'Give each specialist a focused responsibility.', text: 'An orchestrated workflow can divide a larger goal into smaller jobs, delegate to specialist agents and bring the work back together for review.', bullets: ['Task breakdown and delegation', 'Specialist roles for different jobs', 'Visible agent handoffs', 'Combined results and summaries'] },
+      { eyebrow: '03 / REVIEW & IMPROVE', title: 'Make progress observable and decisions accountable.', text: 'Teams need to understand what happened, what is waiting and where a person should step in. Monitoring and approval checkpoints make automation easier to trust.', bullets: ['Run history and activity trails', 'Human approval for sensitive actions', 'Exception and blocker visibility', 'Operational insights for continuous improvement'] },
+    ], ctaTitle: 'See how a connected agent team can work.', ctaText: 'Explore the agent directory and discover the roles planned for your business.'
   },
   pricing: {
     eyebrow: 'PRICING / PLANS', title: 'A better workspace.', accent: 'A clearer way forward.', intro: 'Start by exploring the platform and the workflows your team needs. Plan and packaging details can evolve as the product matures — talk to us about the right fit for your organization.',
