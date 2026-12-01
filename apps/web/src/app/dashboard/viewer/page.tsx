@@ -24,7 +24,7 @@ import { FolderKanban, CheckSquare, Users as UsersIcon } from 'lucide-react';
 
 const config = CUSTOMER_ROLE_CONFIGS.VIEWER;
 
-const viewerNavItems = config.nav.map((item) => ({
+const viewerNavItems = config.nav.filter((item) => item.roles?.includes('VIEWER')).map((item) => ({
   id: item.id,
   label: item.label,
   icon: item.icon,
@@ -79,7 +79,7 @@ export default function ViewerDashboardPage() {
         recentActivity: activity.data,
       };
     },
-    enabled: Boolean(workspace && Boolean(user?.id)),
+    enabled: Boolean(workspace && workspace.role === 'VIEWER' && user?.id),
   });
 
   const loading = statsQuery.isPending;

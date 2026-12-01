@@ -25,11 +25,12 @@ import { FolderKanban, CheckSquare, Users as UsersIcon, Activity } from 'lucide-
 
 const config = CUSTOMER_ROLE_CONFIGS.OWNER;
 
-const ownerNavItems = config.nav.filter((item) => item.roles?.includes('OWNER')).map((item) => ({
+const ownerNavItems = config.nav.map((item) => ({
   id: item.id,
   label: item.label,
   icon: item.icon,
   href: item.href,
+  disabled: !item.roles?.includes('OWNER'),
 }));
 
 interface WorkspaceStats {
@@ -81,7 +82,7 @@ export default function OwnerDashboardPage() {
         members: membersResult,
       };
     },
-    enabled: Boolean(workspace && workspace.role === 'OWNER' && canManage),
+    enabled: Boolean(workspace && canManage),
   });
 
   const loading = statsQuery.isPending;

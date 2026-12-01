@@ -18,14 +18,14 @@ import { DashboardShell } from '../../../components/dashboard-shell';
 import { DashboardLoadingSkeleton } from '../../../components/dashboard-loading-skeleton';
 import { useAuth } from '../../../contexts/auth-context';
 import { useWorkspace } from '../../../contexts/workspace-context';
-import { apiClient, ApiClientError, fetchWorkspaceOverview } from '../../../lib/api-client';
+import { apiClient, ApiClientError } from '../../../lib/api-client';
 import { CUSTOMER_ROLE_CONFIGS } from '@trifusion/contracts';
 import { BarChart, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Bar } from 'recharts';
 import { CheckSquare, Activity, Clock } from 'lucide-react';
 
 const config = CUSTOMER_ROLE_CONFIGS.MEMBER;
 
-const memberNavItems = config.nav.map((item) => ({
+const memberNavItems = config.nav.filter((item) => item.roles?.includes('MEMBER')).map((item) => ({
   id: item.id,
   label: item.label,
   icon: item.icon,
@@ -64,13 +64,16 @@ export default function MemberDashboardPage() {
   const statsQuery = useQuery<MemberStats>({
     queryKey: ['member-dashboard-stats', user?.id, workspace?.id],
     queryFn: async () => {
-      const [overview, tasks, activity, graphOverview] = await Promise.all([
+      const [overview, tasks, activity] = await Promise.all([
         apiClient.analytics.overview(workspace!.id, { assigneeId: user?.id }),
         apiClient.tasks.list(workspace!.id, { limit: 50, assigneeId: user?.id }),
         apiClient.activity.list(workspace!.id, { limit: 10 }),
-        fetchWorkspaceOverview(workspace!.id),
       ]);
-      const taskStatusCounts = graphOverview.taskStatusCounts;
+      const statusCounts = new Map<string, number>();
+      for (const task of tasks.data) {
+        statusCounts.set(task.status, (statusCounts.get(task.status) ?? 0) + 1);
+      }
+      const taskStatusCounts = Array.from(statusCounts, ([status, count]) => ({ status, count }));
       const recentTasks = tasks.data.map((task) => ({
         id: task.id,
         title: task.title,
@@ -90,7 +93,7 @@ export default function MemberDashboardPage() {
       const assignedProjects = overview.metrics.assignedProjects;
 
       return {
-        assignedTasks: graphOverview.taskCount,
+        assignedTasks: tasks.data.length,
         pendingTasks,
         completedTasks,
         overdueTasks: overview.metrics.overdueTasks,
@@ -127,7 +130,7 @@ export default function MemberDashboardPage() {
       ]}
     >
       <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 3, mb: 4 }}>
-        <KPICard title="My Tasks (30d)" value={stats.assignedTasks} trend={{ value: `${stats.pendingTasks} pending`, positive: stats.pendingTasks === 0 }} icon={<CheckSquare style={{ fontSize: 20, color: '#003F5C' }} />} />
+        <KPICard title="My Tasks (latest 50)" value={stats.assignedTasks} trend={{ value: `${stats.pendingTasks} pending`, positive: stats.pendingTasks === 0 }} icon={<CheckSquare style={{ fontSize: 20, color: '#003F5C' }} />} />
         <KPICard title="Completed" value={stats.completedTasks} trend={{ value: `${Math.round((stats.completedTasks / Math.max(stats.assignedTasks, 1)) * 100)}% completion`, positive: true }} icon={<CheckSquare style={{ fontSize: 20, color: '#10B981' }} />} />
         <KPICard title="Overdue" value={stats.overdueTasks} trend={{ value: stats.overdueTasks > 0 ? 'requires attention' : 'all on track', positive: stats.overdueTasks === 0 }} icon={<Clock style={{ fontSize: 20, color: '#FF6361' }} />} />
         <KPICard title="Upcoming Deadlines" value={stats.upcomingDeadlines} icon={<Activity style={{ fontSize: 20, color: '#FFA600' }} />} />

@@ -33,6 +33,7 @@ interface PlatformDashboardShellProps {
 
 export function PlatformDashboardShell({
   children,
+  role,
   navItems,
   breadcrumbs,
 }: PlatformDashboardShellProps) {
