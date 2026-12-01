@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Box, Typography, Paper, Stack, Chip } from '@mui/material';
 import { KPICard, EmptyState, Table, Alert } from '@trifusion/ui';
 import { PlatformDashboardShell } from '../../components/platform-dashboard-shell';
+import { PlatformDashboardHero } from '../../components/platform-dashboard-hero';
 import { PlatformLoadingSkeleton } from '../../components/platform-loading-skeleton';
 import { usePlatformStaff } from '../../contexts/platform-staff-context';
 import { Ticket, Clipboard, AlertTriangle, Mail } from 'lucide-react';
@@ -172,6 +173,7 @@ export default function SupportDashboardPage() {
         { label: 'Overview' },
       ]}
     >
+      <PlatformDashboardHero role="SUPPORT_AGENT" />
       <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 3, mb: 4 }}>
         <KPICard
           title="Open Tickets"
