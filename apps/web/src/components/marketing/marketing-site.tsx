@@ -5,14 +5,6 @@ import {
   Bot, Blocks, Zap, Check, Play, Orbit, Network, Code2, Globe2,
 } from 'lucide-react';
 
-const navItems = [
-  { label: 'Platform', href: '/platform' },
-  { label: 'Features', href: '/features' },
-  { label: 'Solutions', href: '/solutions' },
-  { label: 'Technology', href: '/technology' },
-  { label: 'Security', href: '/security' },
-  { label: 'Pricing', href: '/pricing' },
-];
 
 const capabilities = [
   { icon: BrainCircuit, number: '01', title: 'AI that understands your work', text: 'Turn scattered context into useful summaries, thoughtful recommendations and next steps. Keep intelligence close to the work, not in another disconnected tab.', tag: 'Context-aware AI', tone: 'violet' },
@@ -84,7 +76,7 @@ export type MarketingPageData = {
 
 export function MarketingDetailPage({ data }: { data: MarketingPageData }) {
   const sectionIds = data.eyebrow.startsWith('CAPABILITIES') ? ['ai', 'projects', 'collaboration', 'analytics'] : [];
-  return <main className="marketing-site detail-page">
+  return <div className="marketing-site detail-page">
     <section className="detail-hero"><div className="detail-image" style={{ backgroundImage: \`linear-gradient(90deg, #111827 0%, rgba(17,24,39,.82) 48%, rgba(17,24,39,.34) 100%), url(\${data.image})\` }}/><div className="marketing-container detail-hero-content"><span className="eyebrow eyebrow-light"><span className="eyebrow-dot"/>{data.eyebrow}</span><h1>{data.title} <span>{data.accent}</span></h1><p>{data.intro}</p><div className="hero-actions"><Link href="/register" className="button-light">Get started <ArrowUpRight size={17}/></Link><Link href="/contact" className="button-outline-light">Talk to our team <ArrowRight size={16}/></Link></div><div className="detail-hero-note"><span className="live-indicator">EXPLORE</span> A closer look at the TriFusion AI ecosystem</div></div></section>
     <section className="section-pad"><div className="marketing-container"><div className="detail-card-grid">{data.cards.map((card, i) => <article className="detail-card" key={card.title}><span className="detail-card-icon"><card.icon size={22}/></span><small>CAPABILITY 0{i + 1}</small><h3>{card.title}</h3><p>{card.text}</p>{card.href && <Link href={card.href} className="text-link">Learn more <ArrowUpRight size={15}/></Link>}</article>)}</div></div></section>
     {data.sections.map((section, index) => <section className={\`section-pad detail-section \${index % 2 ? 'detail-section-muted' : ''}\`} key={section.title}><div className="marketing-container detail-content-row"><div><span className="eyebrow"><span className="eyebrow-dot"/>{section.eyebrow}</span><h2>{section.title}</h2><p>{section.text}</p></div><ul className="detail-check-list">{section.bullets.map((bullet) => <li key={bullet}><span><Check size={16}/></span>{bullet}</li>)}</ul></div></section>)}
