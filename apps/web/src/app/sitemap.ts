@@ -1,0 +1,2 @@
+import type { MetadataRoute } from 'next';
+export default function sitemap():MetadataRoute.Sitemap{const base=process.env.NEXT_PUBLIC_APP_URL||'https://trifusion-ai-app.vercel.app';return ['','/platform','/solutions','/technology','/security','/login','/register'].map(route=>({url:new URL(route,base).toString(),lastModified:new Date(),changeFrequency:route===''?'weekly':'monthly',priority:route===''?1:0.8}));}
