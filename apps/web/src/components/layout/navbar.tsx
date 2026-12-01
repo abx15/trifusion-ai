@@ -14,80 +14,63 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 
+const publicLinks = [
+  { label: 'Platform', href: '/platform' },
+  { label: 'Features', href: '/features' },
+  { label: 'Solutions', href: '/solutions' },
+  { label: 'Technology', href: '/technology' },
+  { label: 'Security', href: '/security' },
+  { label: 'Pricing', href: '/pricing' },
+];
+
 export function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
   const [mobileAnchor, setMobileAnchor] = useState<null | HTMLElement>(null);
   const [logoutError, setLogoutError] = useState<string | null>(null);
   const personalWorkspace = user?.workspaces?.find((w) => w.type === 'PERSONAL') || user?.workspaces?.[0];
-
+  const closeMenu = () => setMobileAnchor(null);
   const handleLogout = async () => {
     setLogoutError(null);
-    try { await logout(); }
-    catch { setLogoutError('Sign out failed. Please try again.'); }
+    try { await logout(); } catch { setLogoutError('Sign out failed. Please try again.'); }
   };
-
-  const closeMenu = () => setMobileAnchor(null);
 
   return (
     <AppBar position="sticky" elevation={0} sx={{
-      backgroundColor: 'rgba(255, 255, 255, 0.92)', backdropFilter: 'blur(16px)',
-      borderBottom: '1px solid', borderColor: 'divider', color: 'text.primary',
+      backgroundColor: 'rgba(10, 13, 24, 0.91)', backdropFilter: 'blur(22px)',
+      borderBottom: '1px solid rgba(255,255,255,.09)', color: '#fff',
       zIndex: (t) => t.zIndex.drawer + 1,
     }}>
-      <Container maxWidth="lg">
-        <Toolbar disableGutters sx={{ minHeight: 72, justifyContent: 'space-between', gap: 1 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, md: 4 }, minWidth: 0 }}>
-            <Link href="/" aria-label="TriFusion AI home" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-              <Box sx={{ width: 38, height: 38, flex: '0 0 auto', borderRadius: '10px', background: 'linear-gradient(135deg, #003F5C 0%, #58508D 50%, #BC5090 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF' }}>
-                <LayersIcon sx={{ fontSize: 22 }} />
-              </Box>
-              <Typography variant="h6" component="span" sx={{ fontWeight: 800, fontSize: { xs: '1.05rem', sm: '1.25rem' }, letterSpacing: '-0.02em', whiteSpace: 'nowrap', background: 'linear-gradient(90deg, #003F5C, #58508D)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                TriFusion<span style={{ color: '#BC5090', WebkitTextFillColor: '#BC5090' }}>AI</span>
-              </Typography>
-            </Link>
-            <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1 }}>
-              <Button component={Link} href="/#features" sx={{ color: 'text.secondary', fontWeight: 500 }}>Features</Button>
-              <Button component={Link} href="/#architecture" sx={{ color: 'text.secondary', fontWeight: 500 }}>Architecture</Button>
-            </Box>
+      <Container maxWidth="xl">
+        <Toolbar disableGutters sx={{ minHeight: 76, justifyContent: 'space-between', gap: 2 }}>
+          <Link href="/" aria-label="TriFusion AI home" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 11, flexShrink: 0 }}>
+            <Box sx={{ width: 38, height: 38, borderRadius: '12px', background: 'linear-gradient(135deg,#9B83FF,#FF876C)', display: 'grid', placeItems: 'center', color: '#111322', boxShadow: '0 5px 24px rgba(155,131,255,.35)' }}><LayersIcon sx={{ fontSize: 23 }} /></Box>
+            <Typography component="span" sx={{ fontWeight: 850, fontSize: '1.22rem', letterSpacing: '-.055em', color: '#fff' }}>TriFusion<span style={{ color: '#B7A5FF' }}>AI</span></Typography>
+          </Link>
+          <Box sx={{ display: { xs: 'none', lg: 'flex' }, alignItems: 'center', gap: .35 }}>
+            {publicLinks.map((item) => <Button key={item.href} component={Link} href={item.href} sx={{ color: 'rgba(255,255,255,.72)', fontSize: '.82rem', fontWeight: 600, px: 1.25, textTransform: 'none', '&:hover': { color: '#fff', background: 'rgba(255,255,255,.07)' } }}>{item.label}</Button>)}
           </Box>
-
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, sm: 1.5 }, minWidth: 0 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexShrink: 0 }}>
             {isAuthenticated && user ? (
               <>
-                {personalWorkspace && <Chip label={personalWorkspace.name} size="small" sx={{ display: { xs: 'none', sm: 'inline-flex' }, maxWidth: 150, backgroundColor: 'rgba(0,63,92,.08)', color: 'primary.main' }} />}
-                <Button component={Link} href="/dashboard" variant="outlined" size="small" startIcon={<PersonOutlineIcon />} sx={{ minWidth: 0, px: { xs: 1, sm: 1.5 } }}>
-                  <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>{user.firstName || 'Dashboard'}</Box>
-                  <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>Workspace</Box>
-                </Button>
-                <IconButton onClick={() => void handleLogout()} aria-label="Sign out" size="small"><LogoutIcon fontSize="small" /></IconButton>
+                {personalWorkspace && <Chip label={personalWorkspace.name} size="small" sx={{ display: { xs: 'none', sm: 'inline-flex' }, maxWidth: 140, background: 'rgba(183,165,255,.12)', color: '#D7CCFF' }} />}
+                <Button component={Link} href="/dashboard" variant="outlined" size="small" startIcon={<PersonOutlineIcon />} sx={{ color: '#fff', borderColor: 'rgba(255,255,255,.22)', textTransform: 'none' }}><Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>{user.firstName || 'Dashboard'}</Box><Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>Workspace</Box></Button>
+                <IconButton onClick={() => void handleLogout()} aria-label="Sign out" size="small" sx={{ color: '#fff' }}><LogoutIcon fontSize="small" /></IconButton>
               </>
             ) : (
               <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1 }}>
-                <Button component={Link} href="/login" sx={{ color: 'text.primary', fontWeight: 600 }}>Sign In</Button>
-                <Button component={Link} href="/register" variant="contained" endIcon={<ArrowForwardIcon sx={{ fontSize: 16 }} />} sx={{ backgroundColor: '#003F5C', color: '#FFFFFF', fontWeight: 600, px: 2.5, borderRadius: 2, '&:hover': { backgroundColor: '#002B40' } }}>Get Started</Button>
+                <Button component={Link} href="/login" sx={{ color: 'rgba(255,255,255,.8)', textTransform: 'none', fontWeight: 650 }}>Sign in</Button>
+                <Button component={Link} href="/register" variant="contained" endIcon={<ArrowForwardIcon sx={{ fontSize: 16 }} />} sx={{ color: '#111322', background: 'linear-gradient(110deg,#B7A5FF,#FF987C)', textTransform: 'none', fontWeight: 800, px: 2.2, borderRadius: '999px', boxShadow: '0 8px 24px rgba(155,131,255,.2)', '&:hover': { background: 'linear-gradient(110deg,#C6B9FF,#FFAA91)' } }}>Get started</Button>
               </Box>
             )}
-            <IconButton aria-label={mobileAnchor ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={Boolean(mobileAnchor)} onClick={(e) => setMobileAnchor(e.currentTarget)} sx={{ display: { xs: 'inline-flex', md: 'none' } }}>
-              {mobileAnchor ? <CloseIcon /> : <MenuIcon />}
-            </IconButton>
-            <Menu anchorEl={mobileAnchor} open={Boolean(mobileAnchor)} onClose={closeMenu} PaperProps={{ sx: { width: 240, mt: 1, borderRadius: 2 } }}>
-              <MenuItem component={Link} href="/#features" onClick={closeMenu}>Features</MenuItem>
-              <MenuItem component={Link} href="/#architecture" onClick={closeMenu}>Architecture</MenuItem>
-              {isAuthenticated ? (
-                <>
-                  <MenuItem component={Link} href="/dashboard" onClick={closeMenu}>Workspace</MenuItem>
-                  <MenuItem onClick={() => { closeMenu(); void handleLogout(); }}>Sign out</MenuItem>
-                </>
-              ) : (
-                <>
-                  <MenuItem component={Link} href="/login" onClick={closeMenu}>Sign In</MenuItem>
-                  <MenuItem component={Link} href="/register" onClick={closeMenu}>Get Started</MenuItem>
-                </>
-              )}
+            <IconButton aria-label={mobileAnchor ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={Boolean(mobileAnchor)} onClick={(e) => setMobileAnchor(e.currentTarget)} sx={{ display: { xs: 'inline-flex', lg: 'none' }, color: '#fff' }}>{mobileAnchor ? <CloseIcon /> : <MenuIcon />}</IconButton>
+            <Menu anchorEl={mobileAnchor} open={Boolean(mobileAnchor)} onClose={closeMenu} PaperProps={{ sx: { width: 260, mt: 1, borderRadius: 3 } }}>
+              {publicLinks.map((item) => <MenuItem key={item.href} component={Link} href={item.href} onClick={closeMenu}>{item.label}</MenuItem>)}
+              {!isAuthenticated && <><MenuItem component={Link} href="/login" onClick={closeMenu}>Sign in</MenuItem><MenuItem component={Link} href="/register" onClick={closeMenu}>Get started</MenuItem></>}
+              {isAuthenticated && <><MenuItem component={Link} href="/dashboard" onClick={closeMenu}>Workspace</MenuItem><MenuItem onClick={() => { closeMenu(); void handleLogout(); }}>Sign out</MenuItem></>}
             </Menu>
           </Box>
         </Toolbar>
-        {logoutError && <Typography role="alert" variant="caption" color="error" sx={{ display: 'block', pb: 1 }}>{logoutError}</Typography>}
+        {logoutError && <Typography role="alert" variant="caption" sx={{ display: 'block', pb: 1, color: '#FF987C' }}>{logoutError}</Typography>}
       </Container>
     </AppBar>
   );
