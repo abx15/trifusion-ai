@@ -1,2 +1,12 @@
 import type { MetadataRoute } from 'next';
-export default function sitemap():MetadataRoute.Sitemap{const base=process.env.NEXT_PUBLIC_APP_URL||'https://trifusion-ai-app.vercel.app';return ['','/platform','/solutions','/technology','/security','/login','/register'].map(route=>({url:new URL(route,base).toString(),lastModified:new Date(),changeFrequency:route===''?'weekly':'monthly',priority:route===''?1:.8}));}
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://trifusion-ai-app.vercel.app';
+  const routes = ['', '/platform', '/features', '/solutions', '/technology', '/security', '/pricing', '/about', '/contact'];
+  return routes.map((route) => ({
+    url: \`\${baseUrl.replace(/\\/$/, '')}\${route}\`,
+    lastModified: new Date(),
+    changeFrequency: route === '' ? 'weekly' : 'monthly',
+    priority: route === '' ? 1 : route === '/platform' || route === '/features' ? 0.9 : 0.7,
+  }));
+}
