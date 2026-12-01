@@ -14,6 +14,7 @@ import {
   Alert,
 } from '@trifusion/ui';
 import { DashboardShell } from '../../../components/dashboard-shell';
+import { WorkspaceDashboardHero } from '../../../components/workspace-dashboard-hero';
 import { DashboardLoadingSkeleton } from '../../../components/dashboard-loading-skeleton';
 import { useAuth } from '../../../contexts/auth-context';
 import { useWorkspace } from '../../../contexts/workspace-context';
@@ -24,12 +25,11 @@ import { FolderKanban, CheckSquare, Users as UsersIcon, Clock } from 'lucide-rea
 
 const config = CUSTOMER_ROLE_CONFIGS.TEAM_ADMIN;
 
-const teamAdminNavItems = config.nav.map((item) => ({
+const teamAdminNavItems = config.nav.filter((item) => item.roles?.includes('TEAM_ADMIN')).map((item) => ({
   id: item.id,
   label: item.label,
   icon: item.icon,
   href: item.href,
-  disabled: !item.roles?.includes('TEAM_ADMIN'),
 }));
 
 interface TeamStats {
@@ -79,7 +79,7 @@ export default function TeamAdminDashboardPage() {
         members: membersResult.filter((m) => m.role !== 'OWNER' && m.role !== 'TEAM_ADMIN'),
       };
     },
-    enabled: Boolean(workspace && canManage),
+    enabled: Boolean(workspace && workspace.role === 'TEAM_ADMIN' && canManage),
   });
 
   const loading = statsQuery.isPending;
@@ -104,6 +104,7 @@ export default function TeamAdminDashboardPage() {
         { label: 'Overview' },
       ]}
     >
+      <WorkspaceDashboardHero role="TEAM_ADMIN" workspaceName={workspace.name} />
       <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 3, mb: 4 }}>
         <KPICard title="Team Members" value={stats.memberCount} icon={<UsersIcon style={{ fontSize: 20, color: '#003F5C' }} />} />
         <KPICard title="Active Projects" value={stats.projectCount} icon={<FolderKanban style={{ fontSize: 20, color: '#58508D' }} />} />

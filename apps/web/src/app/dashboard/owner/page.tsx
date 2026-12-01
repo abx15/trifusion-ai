@@ -15,6 +15,7 @@ import {
   Alert,
 } from '@trifusion/ui';
 import { DashboardShell } from '../../../components/dashboard-shell';
+import { WorkspaceDashboardHero } from '../../../components/workspace-dashboard-hero';
 import { DashboardLoadingSkeleton } from '../../../components/dashboard-loading-skeleton';
 import { useAuth } from '../../../contexts/auth-context';
 import { useWorkspace } from '../../../contexts/workspace-context';
@@ -25,12 +26,11 @@ import { FolderKanban, CheckSquare, Users as UsersIcon, Activity } from 'lucide-
 
 const config = CUSTOMER_ROLE_CONFIGS.OWNER;
 
-const ownerNavItems = config.nav.map((item) => ({
+const ownerNavItems = config.nav.filter((item) => item.roles?.includes('OWNER')).map((item) => ({
   id: item.id,
   label: item.label,
   icon: item.icon,
   href: item.href,
-  disabled: !item.roles?.includes('OWNER'),
 }));
 
 interface WorkspaceStats {
@@ -82,7 +82,7 @@ export default function OwnerDashboardPage() {
         members: membersResult,
       };
     },
-    enabled: Boolean(workspace && canManage),
+    enabled: Boolean(workspace && workspace.role === 'OWNER' && canManage),
   });
 
   const loading = statsQuery.isPending;
@@ -111,6 +111,7 @@ export default function OwnerDashboardPage() {
         { label: 'Overview' },
       ]}
     >
+      <WorkspaceDashboardHero role="OWNER" workspaceName={workspace.name} />
       <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 3, mb: 4 }}>
         <KPICard title="Total Projects" value={stats.projectCount} icon={<FolderKanban style={{ fontSize: 20, color: '#003F5C' }} />} />
         <KPICard title="Tasks (30d)" value={stats.taskCount} icon={<CheckSquare style={{ fontSize: 20, color: '#58508D' }} />} />
