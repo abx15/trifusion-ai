@@ -2,13 +2,12 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import {
   ArrowRight, ArrowUpRight, Activity, Bot, BrainCircuit, BriefcaseBusiness,
-  ChartNoAxesCombined, Check, ChevronRight, CircleDot, Code2, Compass,
-  Headphones, LockKeyhole, Megaphone, Network, Play, Radio, Search,
-  ShieldCheck, Sparkles, Workflow, Users, WandSparkles, Zap
+  ChartNoAxesCombined, Check, Code2, Compass, Headphones, LockKeyhole,
+  Megaphone, Network, Play, Radio, Search, ShieldCheck, Sparkles, Workflow, Users
 } from 'lucide-react';
 
 const agents = [
-  { name: 'Orchestrator', group: 'CORE', status: 'Core experience', icon: Network, desc: 'Understands a goal, breaks it into steps, delegates work to specialist agents and brings the result together.', does: ['Plans multi-step tasks', 'Routes work to the right specialist', 'Tracks progress and escalations'], forWho: 'Founders, team leads, operations' },
+  { name: 'Orchestrator', group: 'CORE', status: 'Workspace foundation', icon: Network, desc: 'Understands a goal, breaks it into steps, delegates work to specialist agents and brings the result together.', does: ['Plans multi-step tasks', 'Routes work to the right specialist', 'Tracks progress and escalations'], forWho: 'Founders, team leads, operations' },
   { name: 'Research Agent', group: 'RESEARCH', status: 'Planned agent', icon: Search, desc: 'Collects information, compares sources, extracts key findings and prepares a decision-ready brief.', does: ['Market and competitor research', 'Document and web research', 'Evidence-backed summaries'], forWho: 'Strategy, product, sales' },
   { name: 'Development Agent', group: 'ENGINEERING', status: 'Planned agent', icon: Code2, desc: 'Helps turn product requirements into implementation plans, code suggestions, reviews and test checklists.', does: ['Feature breakdowns', 'Code assistance and review', 'Bug triage and test plans'], forWho: 'Developers, product teams' },
   { name: 'Sales Agent', group: 'REVENUE', status: 'Planned agent', icon: BriefcaseBusiness, desc: 'Supports the sales pipeline by researching prospects, preparing follow-ups and summarising deal activity.', does: ['Lead research and qualification', 'Follow-up drafts and reminders', 'Pipeline summaries'], forWho: 'Sales teams, founders' },
@@ -39,7 +38,7 @@ function AgentNetwork() {
       <path d="M110 90 L520 100 M95 380 L535 380" className="network-dash" />
       <circle cx="310" cy="235" r="5"/><circle cx="110" cy="90" r="4"/><circle cx="520" cy="100" r="4"/><circle cx="95" cy="380" r="4"/><circle cx="535" cy="380" r="4"/>
     </svg>
-    <div className="network-core"><span><Sparkles size={31}/></span><b>TRIFUSION</b><small>ORCHESTRATOR</small><em>Goal → plan → delegate</em></div>
+    <div className="network-core"><span><img className="agent-gif" src="https://media.giphy.com/media/3ohs7Tvo3mjgSvwWic/giphy.gif" alt="Abstract animated AI intelligence visual" /></span><b>TRIFUSION</b><small>ORCHESTRATOR</small><em>Goal → plan → delegate</em></div>
     <div className="network-node node-research"><Search/><b>Research</b><small>Find signals</small></div>
     <div className="network-node node-build"><Code2/><b>Build</b><small>Create & review</small></div>
     <div className="network-node node-growth"><Megaphone/><b>Growth</b><small>Reach customers</small></div>
@@ -81,7 +80,7 @@ export function AgentHomeExperience() {
     </div><div className="agent-wrap agent-hero-foot"><span>FROM A SINGLE TASK TO A COORDINATED WORKFORCE</span><span>PLAN <i/> DELEGATE <i/> REVIEW <i/> DELIVER</span></div></section>
 
     <section className="agent-section agent-light"><div className="agent-wrap"><div className="agent-section-head"><Eyebrow>MEET YOUR DIGITAL TEAM</Eyebrow><h2>Not one chatbot. A workforce<br/>of <span>specialist agents.</span></h2><p>Each agent has a clear responsibility. The orchestrator connects the work, while your people stay in control of important decisions.</p></div>
-      <div className="agent-card-grid">{agents.slice(0,6).map((a,i)=><article className="agent-card" key={a.name}><div className="agent-card-top"><span className={'agent-icon icon-'+(i%4)}><a.icon size={21}/></span><span className={a.status==='Core experience'?'status-core':'status-roadmap'}>{a.status}</span></div><small>{a.group} AGENT</small><h3>{a.name}</h3><p>{a.desc}</p><ul>{a.does.slice(0,2).map(x=><li key={x}><Check size={14}/>{x}</li>)}</ul><span className="agent-for">Best for: {a.forWho}</span></article>)}</div>
+      <div className="agent-card-grid">{agents.slice(0,6).map((a,i)=><article className="agent-card" key={a.name}><div className="agent-card-top"><span className={'agent-icon icon-'+(i%4)}><a.icon size={21}/></span><span className={a.status==='Workspace foundation'?'status-core':'status-roadmap'}>{a.status}</span></div><small>{a.group} AGENT</small><h3>{a.name}</h3><p>{a.desc}</p><ul>{a.does.slice(0,2).map(x=><li key={x}><Check size={14}/>{x}</li>)}</ul><span className="agent-for">Best for: {a.forWho}</span></article>)}</div>
       <div className="agent-center-link"><Link href="/agents" className="agent-text-link">Explore the complete agent directory <ArrowRight size={16}/></Link></div>
     </div></section>
 
@@ -102,7 +101,7 @@ export function AgentHomeExperience() {
       ].map(([title,desc,tags])=><article key={title}><span className="usecase-mark"><Sparkles size={17}/></span><h3>{title}</h3><p>{desc}</p><small>{tags}</small></article>)}</div>
     </div></section>
 
-    <section className="agent-section agent-light"><div className="agent-wrap agent-roadmap"><div><Eyebrow>THE AGENT ROADMAP</Eyebrow><h2>A growing team.<br/><span>Clear priorities.</span></h2><p>See the intended direction of the agent ecosystem. Availability labels distinguish the current workspace experience from planned specialist agents.</p><Link href="/agents" className="agent-text-link">View agent roadmap <ArrowRight size={16}/></Link></div><div className="roadmap-list"><div><span className="roadmap-bullet now"/> <b>Core experience</b><small>Workspace copilot and orchestration foundations</small><em>NOW</em></div><div><span className="roadmap-bullet next"/> <b>Research & knowledge</b><small>Research, document understanding and insights</small><em>NEXT</em></div><div><span className="roadmap-bullet next"/> <b>Business operations</b><small>Sales, marketing, support and people workflows</small><em>PLANNED</em></div><div><span className="roadmap-bullet later"/> <b>Advanced specialist agents</b><small>Engineering, finance, compliance and deeper automation</small><em>PLANNED</em></div></div></div></section>
+    <section className="agent-section agent-light"><div className="agent-wrap agent-roadmap"><div><Eyebrow>THE AGENT ROADMAP</Eyebrow><h2>A growing team.<br/><span>Clear priorities.</span></h2><p>See the intended direction of the agent ecosystem. Availability labels distinguish the current workspace experience from planned specialist agents.</p><Link href="/agents" className="agent-text-link">View agent roadmap <ArrowRight size={16}/></Link></div><div className="roadmap-list"><div><span className="roadmap-bullet now"/> <b>Core experience</b><small>Workspace AI foundation and orchestration direction</small><em>NOW</em></div><div><span className="roadmap-bullet next"/> <b>Research & knowledge</b><small>Research, document understanding and insights</small><em>NEXT</em></div><div><span className="roadmap-bullet next"/> <b>Business operations</b><small>Sales, marketing, support and people workflows</small><em>PLANNED</em></div><div><span className="roadmap-bullet later"/> <b>Advanced specialist agents</b><small>Engineering, finance, compliance and deeper automation</small><em>PLANNED</em></div></div></div></section>
 
     <section className="agent-final-cta"><div className="agent-wrap"><Eyebrow>MAKE YOUR NEXT MOVE</Eyebrow><h2>Stop coordinating every little thing.<br/><span>Start directing the work.</span></h2><p>Build a workspace where people and AI agents can move toward the same outcome.</p><div><Link href="/register" className="agent-btn-primary">Get started with TriFusion AI <ArrowUpRight size={17}/></Link><Link href="/contact" className="agent-btn-quiet">Talk to our team <ArrowRight size={16}/></Link></div></div></section>
   </main>;
