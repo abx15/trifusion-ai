@@ -1,43 +1,7 @@
-import type { Metadata, Viewport } from 'next';
+import type {Metadata,Viewport} from 'next';
 import './globals.css';
-import { Providers } from '../components/providers';
-import { SiteChrome } from '../components/layout/site-chrome';
-
-export const metadata: Metadata = {
-  metadataBase: process.env.NEXT_PUBLIC_APP_URL ? new URL(process.env.NEXT_PUBLIC_APP_URL) : undefined,
-  title: {
-    default: 'TriFusion AI | Intelligent Business Workspace',
-    template: '%s | TriFusion AI',
-  },
-  description: 'Bring projects, tasks, clients, team collaboration and AI assistance into one secure business workspace with TriFusion AI.',
-  applicationName: 'TriFusion AI',
-  keywords: ['AI business workspace', 'project management', 'team collaboration', 'multi-tenant workspace', 'AI assistant'],
-  icons: { icon: '/icon.svg', shortcut: '/icon.svg' },
-  openGraph: {
-    type: 'website',
-    title: 'TriFusion AI | Intelligent Business Workspace',
-    description: 'Projects, clients, collaboration and AI assistance in one secure workspace.',
-    siteName: 'TriFusion AI',
-  },
-  twitter: {
-    card: 'summary',
-    title: 'TriFusion AI | Intelligent Business Workspace',
-    description: 'Projects, clients, collaboration and AI assistance in one secure workspace.',
-  },
-};
-
-export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  themeColor: '#003F5C',
-};
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en" className="h-full">
-      <body className="min-h-full flex flex-col bg-background text-foreground antialiased font-sans">
-        <Providers><SiteChrome>{children}</SiteChrome></Providers>
-      </body>
-    </html>
-  );
-}
+import {Providers} from '../components/providers';
+import {SiteChrome} from '../components/layout/site-chrome';
+export const metadata:Metadata={metadataBase:new URL(process.env.NEXT_PUBLIC_APP_URL||'https://trifusion-ai-app.vercel.app'),title:{default:'TriFusion AI | The Intelligent Business Workspace',template:'%s | TriFusion AI'},description:'Connect clients, projects, people and practical AI in one secure business workspace. Built for freelancers, agencies and modern service teams.',applicationName:'TriFusion AI',keywords:['AI business workspace','business operations platform','project management','agency workspace','client management','team collaboration','multi-tenant SaaS'],icons:{icon:'/icon.svg',shortcut:'/icon.svg'},openGraph:{type:'website',title:'TriFusion AI | The Intelligent Business Workspace',description:'Bring clients, projects, people and practical AI together in one connected workspace.',siteName:'TriFusion AI'},twitter:{card:'summary_large_image',title:'TriFusion AI | The Intelligent Business Workspace',description:'A connected workspace for modern teams.'},robots:{index:true,follow:true,googleBot:{index:true,follow:true,'max-image-preview':'large','max-snippet':-1,'max-video-preview':-1}}};
+export const viewport:Viewport={width:'device-width',initialScale:1,themeColor:'#17192d'};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en" className="h-full"><body className="min-h-full flex flex-col bg-background text-foreground antialiased font-sans"><Providers><SiteChrome>{children}</SiteChrome></Providers></body></html>}
