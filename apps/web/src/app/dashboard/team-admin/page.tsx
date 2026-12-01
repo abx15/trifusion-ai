@@ -24,12 +24,11 @@ import { FolderKanban, CheckSquare, Users as UsersIcon, Clock } from 'lucide-rea
 
 const config = CUSTOMER_ROLE_CONFIGS.TEAM_ADMIN;
 
-const teamAdminNavItems = config.nav.map((item) => ({
+const teamAdminNavItems = config.nav.filter((item) => item.roles?.includes('TEAM_ADMIN')).map((item) => ({
   id: item.id,
   label: item.label,
   icon: item.icon,
   href: item.href,
-  disabled: !item.roles?.includes('TEAM_ADMIN'),
 }));
 
 interface TeamStats {
@@ -79,7 +78,7 @@ export default function TeamAdminDashboardPage() {
         members: membersResult.filter((m) => m.role !== 'OWNER' && m.role !== 'TEAM_ADMIN'),
       };
     },
-    enabled: Boolean(workspace && canManage),
+    enabled: Boolean(workspace && workspace.role === 'TEAM_ADMIN' && canManage),
   });
 
   const loading = statsQuery.isPending;

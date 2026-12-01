@@ -3,7 +3,6 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { canAccessPlatformRoute, getPlatformDashboardPath } from '../lib/platform-access';
 import {
   Box,
   Toolbar,
@@ -34,11 +33,10 @@ interface PlatformDashboardShellProps {
 
 export function PlatformDashboardShell({
   children,
-  role,
   navItems,
   breadcrumbs,
 }: PlatformDashboardShellProps) {
-  const { staff, isLoading, statusCode, errorMessage } = usePlatformStaff();
+  const { staff, isLoading } = usePlatformStaff();
   const pathname = usePathname();
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
@@ -56,35 +54,15 @@ export function PlatformDashboardShell({
     }
   };
 
-  const routeAllowed = Boolean(staff && canAccessPlatformRoute(staff.role, pathname));
-  const visibleNavItems = staff ? navItems.filter((item) => !item.disabled && canAccessPlatformRoute(staff.role, item.href)) : [];
-  const activeItem = visibleNavItems.find((item) => pathname === item.href || pathname.startsWith(item.href + '/'));
+  const activeItem = navItems.find((item) => pathname === item.href || pathname.startsWith(item.href + '/'));
 
-  React.useEffect(() => {
-    if (!isLoading && staff && !routeAllowed) router.replace(getPlatformDashboardPath(staff.role));
-  }, [isLoading, staff, routeAllowed, router]);
-
-  if (isLoading) {
+  if (isLoading || !staff) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center" role="status">
         <span className="loading-spinner" />
         <span className="ml-2">Verifying platform staff access…</span>
       </div>
     );
-  }
-  if (!staff) {
-    return (
-      <section className="mx-auto mt-20 max-w-xl rounded-xl border bg-white p-8 text-center" role="alert">
-        <h1 className="text-xl font-semibold">Platform staff access required</h1>
-        <p className="mt-2 text-sm text-slate-600">Customer workspace access does not grant platform administration privileges.</p>
-        {statusCode && <p className="mt-2 text-xs text-slate-500">Verification response: {statusCode}</p>}
-        {errorMessage && <p className="mt-2 text-sm text-red-700">{errorMessage}</p>}
-        <Link href="/login" className="mt-5 inline-flex rounded-md border px-4 py-2 text-sm">Return to sign in</Link>
-      </section>
-    );
-  }
-  if (!routeAllowed) {
-    return <div className="flex min-h-[60vh] items-center justify-center" role="status">Redirecting to your authorized dashboard…</div>;
   }
 
   return (
@@ -106,7 +84,7 @@ export function PlatformDashboardShell({
           className="lg:hidden"
         >
           <Toolbar sx={{ pr: 2, pb: 2, justifyContent: 'space-between' }}>
-            <Link href={getPlatformDashboardPath(staff.role)} style={{ textDecoration: 'none' }}>
+            <Link href={getPlatformDashboardPath(role)} style={{ textDecoration: 'none' }}>
               <Typography variant="h6" sx={{ fontWeight: 700, letterSpacing: -0.5 }}>
                 TriFusion <span className="text-primary">Platform</span>
               </Typography>
@@ -119,7 +97,7 @@ export function PlatformDashboardShell({
             </Typography>
           </Box>
           <nav aria-label="Mobile platform navigation" className="mt-2 space-y-1">
-            {visibleNavItems.map((item) => (
+            {navItems.map((item) => (
               <Link
                 key={item.id}
                 href={item.href}
@@ -160,7 +138,7 @@ export function PlatformDashboardShell({
           </Typography>
         </Box>
         <List dense>
-          {visibleNavItems.map((item: { id: string; label: string; icon: string; href: string; disabled?: boolean }) => {
+          {navItems.map((item: { id: string; label: string; icon: string; href: string; disabled?: boolean }) => {
             const active = activeItem?.id === item.id;
             return (
               <ListItem key={item.id} disablePadding>
@@ -256,3 +234,12 @@ export function PlatformDashboardShell({
   );
 }
 
+function getPlatformDashboardPath(role: string): string {
+  switch (role) {
+    case 'SUPERADMIN': return '/superadmin';
+    case 'PLATFORM_ADMIN': return '/admin';
+    case 'ANALYST': return '/analyst';
+    case 'SUPPORT_AGENT': return '/support';
+    default: return '/support';
+  }
+}
