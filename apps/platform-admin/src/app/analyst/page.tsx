@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Box, Typography, Paper, Stack, Chip } from '@mui/material';
 import { KPICard, EmptyState, Table, Alert } from '@trifusion/ui';
 import { PlatformDashboardShell } from '../../components/platform-dashboard-shell';
+import { PlatformDashboardHero } from '../../components/platform-dashboard-hero';
 import { PlatformLoadingSkeleton } from '../../components/platform-loading-skeleton';
 import { usePlatformStaff } from '../../contexts/platform-staff-context';
 import {
@@ -226,6 +227,7 @@ export default function AnalystDashboardPage() {
         { label: 'Overview' },
       ]}
     >
+      <PlatformDashboardHero role="ANALYST" />
       <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 3, mb: 4 }}>
         <KPICard
           title="Users (last 6 months)"
