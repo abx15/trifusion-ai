@@ -15,10 +15,13 @@ import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 
 const publicLinks = [
+  { label: 'Agents', href: '/agents' },
+  { label: 'Monitoring', href: '/agent-monitoring' },
+  { label: 'Agents', href: '/agents' },
+  { label: 'Monitoring', href: '/agent-monitoring' },
   { label: 'Platform', href: '/platform' },
   { label: 'Features', href: '/features' },
   { label: 'Solutions', href: '/solutions' },
-  { label: 'Technology', href: '/technology' },
   { label: 'Security', href: '/security' },
   { label: 'Pricing', href: '/pricing' },
 ];
@@ -46,7 +49,7 @@ export function Navbar() {
             <Box sx={{ width: 38, height: 38, borderRadius: '12px', background: 'linear-gradient(135deg,#9B83FF,#FF876C)', display: 'grid', placeItems: 'center', color: '#111322', boxShadow: '0 5px 24px rgba(155,131,255,.35)' }}><LayersIcon sx={{ fontSize: 23 }} /></Box>
             <Typography component="span" sx={{ fontWeight: 850, fontSize: '1.22rem', letterSpacing: '-.055em', color: '#fff' }}>TriFusion<span style={{ color: '#B7A5FF' }}>AI</span></Typography>
           </Link>
-          <Box sx={{ display: { xs: 'none', lg: 'flex' }, alignItems: 'center', gap: .35 }}>
+          <Box sx={{ display: { xs: 'none', xl: 'flex' }, alignItems: 'center', gap: .35 }}>
             {publicLinks.map((item) => <Button key={item.href} component={Link} href={item.href} sx={{ color: 'rgba(255,255,255,.72)', fontSize: '.82rem', fontWeight: 600, px: 1.25, textTransform: 'none', '&:hover': { color: '#fff', background: 'rgba(255,255,255,.07)' } }}>{item.label}</Button>)}
           </Box>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexShrink: 0 }}>
@@ -62,7 +65,7 @@ export function Navbar() {
                 <Button component={Link} href="/register" variant="contained" endIcon={<ArrowForwardIcon sx={{ fontSize: 16 }} />} sx={{ color: '#111322', background: 'linear-gradient(110deg,#B7A5FF,#FF987C)', textTransform: 'none', fontWeight: 800, px: 2.2, borderRadius: '999px', boxShadow: '0 8px 24px rgba(155,131,255,.2)', '&:hover': { background: 'linear-gradient(110deg,#C6B9FF,#FFAA91)' } }}>Get started</Button>
               </Box>
             )}
-            <IconButton aria-label={mobileAnchor ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={Boolean(mobileAnchor)} onClick={(e) => setMobileAnchor(e.currentTarget)} sx={{ display: { xs: 'inline-flex', lg: 'none' }, color: '#fff' }}>{mobileAnchor ? <CloseIcon /> : <MenuIcon />}</IconButton>
+            <IconButton aria-label={mobileAnchor ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={Boolean(mobileAnchor)} onClick={(e) => setMobileAnchor(e.currentTarget)} sx={{ display: { xs: 'inline-flex', xl: 'none' }, color: '#fff' }}>{mobileAnchor ? <CloseIcon /> : <MenuIcon />}</IconButton>
             <Menu anchorEl={mobileAnchor} open={Boolean(mobileAnchor)} onClose={closeMenu} PaperProps={{ sx: { width: 260, mt: 1, borderRadius: 3 } }}>
               {publicLinks.map((item) => <MenuItem key={item.href} component={Link} href={item.href} onClick={closeMenu}>{item.label}</MenuItem>)}
               {!isAuthenticated && <><MenuItem component={Link} href="/login" onClick={closeMenu}>Sign in</MenuItem><MenuItem component={Link} href="/register" onClick={closeMenu}>Get started</MenuItem></>}

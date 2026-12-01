@@ -4,8 +4,8 @@ import LayersIcon from '@mui/icons-material/Layers';
 import ShieldOutlinedIcon from '@mui/icons-material/ShieldOutlined';
 
 const footerGroups = [
-  { title: 'Product', links: [{ label: 'Platform', href: '/platform' }, { label: 'Features', href: '/features' }, { label: 'Solutions', href: '/solutions' }, { label: 'Pricing', href: '/pricing' }] },
-  { title: 'Explore', links: [{ label: 'Technology', href: '/technology' }, { label: 'Security', href: '/security' }, { label: 'About us', href: '/about' }, { label: 'Contact', href: '/contact' }] },
+  { title: 'Product', links: [{ label: 'Agents', href: '/agents' }, { label: 'Monitoring', href: '/agent-monitoring' }, { label: 'Platform', href: '/platform' }, { label: 'Features', href: '/features' }, { label: 'Solutions', href: '/solutions' }, { label: 'Pricing', href: '/pricing' }] },
+  { title: 'Explore', links: [{ label: 'How it works', href: '/technology' }, { label: 'Security', href: '/security' }, { label: 'About us', href: '/about' }, { label: 'Contact', href: '/contact' }] },
   { title: 'Workspace', links: [{ label: 'Sign in', href: '/login' }, { label: 'Create account', href: '/register' }] },
 ];
 
