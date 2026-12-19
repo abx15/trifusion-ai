@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Box, Typography, Paper, Stack, Chip } from '@mui/material';
 import { KPICard, EmptyState, Table, Alert } from '@trifusion/ui';
 import { PlatformDashboardShell } from '../../components/platform-dashboard-shell';
+import { PlatformDashboardHero } from '../../components/platform-dashboard-hero';
 import { PlatformLoadingSkeleton } from '../../components/platform-loading-skeleton';
 import { usePlatformStaff } from '../../contexts/platform-staff-context';
 import { Ticket, Clipboard, AlertTriangle, Mail } from 'lucide-react';
@@ -172,6 +173,7 @@ export default function SupportDashboardPage() {
         { label: 'Overview' },
       ]}
     >
+      <PlatformDashboardHero role="SUPPORT_AGENT" />
       <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 3, mb: 4 }}>
         <KPICard
           title="Open Tickets"
@@ -314,36 +316,14 @@ export default function SupportDashboardPage() {
           <Typography variant="h6" sx={{ fontWeight: 700 }}>
             Quick Actions
           </Typography>
-          <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 2 }}>
-            <LinkCmp
-              href="/platform-admin/support/ticket-queue"
-              variant="outlined"
-              startIcon={<Ticket style={{ fontSize: 18 }} />}
-            >
-              View Ticket Queue
-            </LinkCmp>
-            <LinkCmp
-              href="/platform-admin/support/my-tickets"
-              variant="outlined"
-              startIcon={<Clipboard style={{ fontSize: 18 }} />}
-            >
-              My Assigned Tickets
-            </LinkCmp>
-            <LinkCmp
-              href="/platform-admin/support/active-sessions"
-              variant="outlined"
-              startIcon={<User style={{ fontSize: 18 }} />}
-            >
-              Active Sessions
-            </LinkCmp>
-            <LinkCmp
-              href="/platform-admin/support/consent-management"
-              variant="outlined"
-              startIcon={<Shield style={{ fontSize: 18 }} />}
-            >
-              Consent Management
-            </LinkCmp>
-          </Box>
+           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
+            <ButtonCmp variant={viewFilter === 'all' ? 'contained' : 'outlined'} onClick={() => setViewFilter('all')}>
+              <Ticket style={{ width: 16, height: 16, display: 'inline', marginRight: 8 }} /> View Ticket Queue
+            </ButtonCmp>
+            <ButtonCmp variant={viewFilter === 'assigned' ? 'contained' : 'outlined'} onClick={() => setViewFilter('assigned')}>
+              <Clipboard style={{ width: 16, height: 16, display: 'inline', marginRight: 8 }} /> My Assigned Tickets
+            </ButtonCmp>
+          </Stack>
         </Paper>
       </Box>
     </PlatformDashboardShell>
@@ -373,28 +353,3 @@ function ButtonCmp({
   );
 }
 
-function LinkCmp({
-  children,
-  variant,
-  href,
-  startIcon,
-}: {
-  children: React.ReactNode;
-  variant?: 'contained' | 'outlined';
-  href: string;
-  startIcon?: React.ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      className={`flex items-center justify-center gap-2 px-3 py-2 rounded-md text-sm font-medium border transition-colors ${
-        variant === 'outlined'
-          ? 'border-divider text-slate-700 hover:bg-slate-100'
-          : 'bg-primary text-white hover:bg-primary-dark'
-      }`}
-    >
-      {startIcon && <span>{startIcon}</span>}
-      {children}
-    </a>
-  );
-}
