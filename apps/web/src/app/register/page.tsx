@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import posthog from 'posthog-js';
 import { useAuth } from '../../contexts/auth-context';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@trifusion/ui';
 import { Button } from '@trifusion/ui';
@@ -40,6 +41,7 @@ export default function RegisterPage() {
         email,
         password,
       });
+      posthog.capture('user_signed_up');
       router.push(`/verify-email?email=${encodeURIComponent(result.email)}`);
     } catch (err: unknown) {
       const message =

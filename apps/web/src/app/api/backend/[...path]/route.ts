@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { postHogLog } from '../../../../lib/posthog-logger';
 
 type RouteContext = { params: Promise<{ path: string[] }> };
 
@@ -264,6 +265,11 @@ async function handle(request: NextRequest, { params }: RouteContext) {
   } catch (error) {
     const message =
       error instanceof Error ? error.message : 'Unable to reach the authentication service';
+    postHogLog.error('backend_proxy_request_failed', {
+      method: request.method,
+      status: 502,
+      error_name: error instanceof Error ? error.name : 'UnknownError',
+    });
     const response = NextResponse.json(
       { statusCode: 502, message: `Backend request failed: ${message}` },
       { status: 502 },

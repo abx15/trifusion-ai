@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Alert, AlertDescription, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Input, Label, Spinner } from '@trifusion/ui';
 import { AlertCircle, MailCheck } from 'lucide-react';
+import posthog from 'posthog-js';
 import { apiClient, ApiClientError } from '../../lib/api-client';
 import { useAuth } from '../../contexts/auth-context';
 
@@ -31,6 +32,7 @@ function VerifyEmailForm() {
     try {
       await apiClient.auth.verifyEmail({ email: email.trim(), code: code.trim() });
       await refreshUser();
+      posthog.capture('email_verified');
       router.replace('/dashboard');
     } catch (cause) {
       setError(cause instanceof ApiClientError ? cause.message : 'Email verification failed. Please try again.');
@@ -45,6 +47,7 @@ function VerifyEmailForm() {
     setResending(true);
     try {
       const result = await apiClient.auth.resendVerification(email.trim());
+      posthog.capture('verification_code_resent');
       setMessage(result.message || 'A new verification code has been sent.');
     } catch (cause) {
       setError(cause instanceof ApiClientError ? cause.message : 'Could not resend the verification code.');

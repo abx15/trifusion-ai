@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import posthog from 'posthog-js';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -175,6 +176,10 @@ export function ResourceForm({
         : apiClient.tasks.create(workspace!.id, parsed.data as TaskInput);
     },
     onSuccess: async () => {
+      posthog.capture(isEdit ? 'resource_updated' : 'resource_created', {
+        resource_type: resource,
+        workspace_id: workspace?.id,
+      });
       await queryClient.invalidateQueries({ queryKey: ['domain-list', user?.id, workspace?.id] });
       await queryClient.invalidateQueries({ queryKey: ['workspace-dashboard', user?.id, workspace?.id] });
       router.push(`/dashboard/${resource}`);
@@ -190,6 +195,10 @@ export function ResourceForm({
       return apiClient.tasks.archive(workspace.id, recordId);
     },
     onSuccess: async () => {
+      posthog.capture('resource_archived', {
+        resource_type: resource,
+        workspace_id: workspace?.id,
+      });
       await queryClient.invalidateQueries({ queryKey: ['domain-list', user?.id, workspace?.id] });
       await queryClient.invalidateQueries({ queryKey: ['workspace-dashboard', user?.id, workspace?.id] });
       router.push(`/dashboard/${resource}`);
