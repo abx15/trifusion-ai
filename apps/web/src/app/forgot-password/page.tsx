@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import posthog from 'posthog-js';
 import { apiClient } from '../../lib/api-client';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@trifusion/ui';
 import { Button } from '@trifusion/ui';
@@ -23,6 +24,7 @@ export default function ForgotPasswordPage() {
 
     try {
       const res = await apiClient.auth.forgotPassword({ email });
+      posthog.capture('password_reset_requested');
       setMessage(res.message);
     } catch {
       setMessage('If the email is registered, a password reset link has been dispatched.');

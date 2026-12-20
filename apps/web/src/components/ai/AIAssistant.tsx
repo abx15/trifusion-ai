@@ -11,6 +11,7 @@ import {
   Avatar,
 } from '@mui/material';
 import { Send, ArrowUp, History, RefreshCw, Bot } from 'lucide-react';
+import posthog from 'posthog-js';
 
 interface Message {
   id: string;
@@ -48,6 +49,10 @@ export function AIAssistant({ workspaceId }: AIAssistantProps) {
     setError(null);
 
     abortControllerRef.current = new AbortController();
+    posthog.capture('ai_assistant_message_sent', {
+      workspace_id: workspaceId,
+      question_length: input.length,
+    });
 
     try {
       const response = await fetch(`/api/backend/workspaces/${workspaceId}/ai/assistant/stream`, {

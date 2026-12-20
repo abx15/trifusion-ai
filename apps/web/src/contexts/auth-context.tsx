@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
+import posthog from 'posthog-js';
 import { apiClient } from '../lib/api-client';
 import type {
   AuthUserResponse,
@@ -21,6 +22,15 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+function identifyUser(user: AuthUserResponse) {
+  // Stable user id is the distinct id; PII stays on the person, not on events.
+  posthog.identify(user.id, {
+    email: user.email,
+    name: `${user.firstName} ${user.lastName}`.trim(),
+    is_email_verified: user.isEmailVerified,
+  });
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const queryClient = useQueryClient();
   const [user, setUser] = useState<AuthUserResponse | null>(null);
@@ -30,6 +40,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const userData = await apiClient.auth.getMe();
       setUser(userData);
+      identifyUser(userData);
     } catch {
       setUser(null);
       queryClient.clear();
@@ -48,6 +59,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const response = await apiClient.auth.login(data);
       queryClient.clear();
       setUser(response.user);
+      identifyUser(response.user);
+      posthog.capture('user_logged_in');
       return response.user;
     } finally {
       setIsLoading(false);
@@ -70,8 +83,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsLoading(true);
     try {
       await apiClient.auth.logout();
+      posthog.capture('user_logged_out');
     } finally {
       setUser(null);
+      posthog.reset();
       queryClient.clear();
       setIsLoading(false);
     }

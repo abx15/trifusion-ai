@@ -5,6 +5,7 @@ import { AlertCircle, CheckCircle2, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { Suspense, useState } from 'react';
+import posthog from 'posthog-js';
 import { apiClient } from '../../lib/api-client';
 
 function ResetPasswordForm() {
@@ -35,6 +36,7 @@ function ResetPasswordForm() {
         token,
         newPassword,
       });
+      posthog.capture('password_reset_completed');
       setSuccess(res.message);
       setTimeout(() => {
         router.push('/login');
